@@ -1054,7 +1054,7 @@
     data.push({
       id: Number(rows[i][0]),
       name: rows[i][1] || '',
-      phone: String(rows[i][2] || ''),
+      phone: '', // SĐT chỉ lưu trong Sheet, không công khai
       location: rows[i][3] || '',
       guests: Number(rows[i][4] || 0),
       message: rows[i][5] || '',
@@ -1069,6 +1069,9 @@
 }
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(['ID', 'Họ và Tên', 'SĐT', 'Nơi ở', 'Người đi cùng', 'Lời nhắn', 'Ảnh (Base64)', 'Thời gian', 'Tọa độ X', 'Tọa độ Y']);
@@ -1079,11 +1082,15 @@ function doPost(e) {
   for (let i = 1; i &lt; rows.length; i++) {
     if (Number(rows[i][0]) === Number(p.id)) { rowIndex = i + 1; break; }
   }
-  const values = [p.id, p.name, "'" + (p.phone || ''), p.location || '', p.guests || 0, p.message || '', p.avatar || '', new Date().toLocaleString('vi-VN'), p.x !== undefined ? p.x : '', p.y !== undefined ? p.y : ''];
+  const phone = p.phone || (rowIndex &gt; 0 ? String(rows[rowIndex - 1][2] || '') : '');
+  const values = [p.id, p.name, "'" + phone.replace(/^'/, ''), p.location || '', p.guests || 0, p.message || '', p.avatar || '', new Date().toLocaleString('vi-VN'), p.x !== undefined ? p.x : '', p.y !== undefined ? p.y : ''];
   if (rowIndex &gt; 0) sheet.getRange(rowIndex, 1, 1, values.length).setValues([values]);
   else sheet.appendRow(values);
   return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
     .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
 }</pre>
         </div>
 
@@ -1129,7 +1136,7 @@ function doPost(e) {
   <script>
     // ==================== CẤU HÌNH GOOGLE SHEETS ONLINE ====================
     // Link Web App Google Apps Script đã được kết nối sẵn cho lớp 46KD5:
-    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyNVh_5toYMEIV3ODAjA49eYXjrXXj6jV3fChsFt8rzsU1hlP0MvjtRouimTwyybcKkww/exec';
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxy9MsFDKssPVI3FyZfARGsCYAhGeJTEdQpbrKbzc6rJcaqcJqa_zNP8XTccH0Ml8vJ/exec';
     const SHEET_URL_STORAGE_KEY = '46kd5_sheet_api_url_v1';
 
     function getActiveSheetUrl() {
@@ -1147,51 +1154,51 @@ function doPost(e) {
 
     // 1. DỮ LIỆU ĐẦY ĐỦ 45 THÀNH VIÊN LỚP 46KD5 (Kèm tọa độ % phân bố đều trên ảnh tập thể cũ)
     const INITIAL_MEMBERS = [
-      { id: 1,  name: 'NGÔ NGỌC THỰC',        phone: '0983561879',     location: 'THANH HÓA',  registered: false, guests: 0, message: '', avatar: '', x: 13.5, y: 43.0 },
-      { id: 2,  name: 'MAI XUÂN TÙNG',        phone: '0912686313',     location: 'THANH HÓA',  registered: false, guests: 0, message: '', avatar: '', x: 17.2, y: 38.5 },
-      { id: 3,  name: 'HOÀNG THỌ THÁI HÒA',   phone: '0989845111',     location: 'TP.HCM',     registered: true,  guests: 0, message: 'Bay từ TP.HCM ra hội ngộ cùng anh em 46KD5 tại Dao\'s Villa Ba Vì nhé!', avatar: '', x: 24.8, y: 38.0 },
-      { id: 4,  name: 'PHAN QUỐC HƯNG',       phone: '0983390282',     location: 'TP.HCM',     registered: false, guests: 0, message: '', avatar: '', x: 28.8, y: 40.5 },
-      { id: 5,  name: 'TÔ TUẤN PHONG',        phone: '0983820323',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 34.8, y: 36.5 },
-      { id: 6,  name: 'HOÀNG HẢI YẾN',        phone: '0942595983',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 18.5, y: 43.8 },
+      { id: 1,  name: 'NGÔ NGỌC THỰC',        phone: '',     location: 'THANH HÓA',  registered: false, guests: 0, message: '', avatar: '', x: 13.5, y: 43.0 },
+      { id: 2,  name: 'MAI XUÂN TÙNG',        phone: '',     location: 'THANH HÓA',  registered: false, guests: 0, message: '', avatar: '', x: 17.2, y: 38.5 },
+      { id: 3,  name: 'HOÀNG THỌ THÁI HÒA',   phone: '',     location: 'TP.HCM',     registered: true,  guests: 0, message: 'Bay từ TP.HCM ra hội ngộ cùng anh em 46KD5 tại Dao\'s Villa Ba Vì nhé!', avatar: '', x: 24.8, y: 38.0 },
+      { id: 4,  name: 'PHAN QUỐC HƯNG',       phone: '',     location: 'TP.HCM',     registered: false, guests: 0, message: '', avatar: '', x: 28.8, y: 40.5 },
+      { id: 5,  name: 'TÔ TUẤN PHONG',        phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 34.8, y: 36.5 },
+      { id: 6,  name: 'HOÀNG HẢI YẾN',        phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 18.5, y: 43.8 },
       { id: 7,  name: 'NGUYỄN DUY HƯNG',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 40.0, y: 36.2 },
       { id: 8,  name: 'ĐOÀN PHONG LAN',       phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 37.5, y: 39.2 },
       { id: 9,  name: 'NGUYỄN NAM SƠN',       phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 43.5, y: 33.5 },
       { id: 10, name: 'TRỊNH THU HƯƠNG',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 31.8, y: 43.2 },
-      { id: 11, name: 'LÊ CAO CƯỜNG',         phone: '0906751686',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 51.3, y: 28.5 },
-      { id: 12, name: 'NÔNG THỊ THU HƯỜNG',   phone: '0936740898',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 13.8, y: 52.0 },
-      { id: 13, name: 'ĐỖ THU HƯƠNG',         phone: '0983141283',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 29.3, y: 50.2 },
+      { id: 11, name: 'LÊ CAO CƯỜNG',         phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 51.3, y: 28.5 },
+      { id: 12, name: 'NÔNG THỊ THU HƯỜNG',   phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 13.8, y: 52.0 },
+      { id: 13, name: 'ĐỖ THU HƯƠNG',         phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 29.3, y: 50.2 },
       { id: 14, name: 'NGUYỄN HUY QUANG',     phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 45.4, y: 38.5 },
       { id: 15, name: 'NGUYỄN THU LAN',       phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 33.5, y: 49.8 },
-      { id: 16, name: 'NGUYỄN HỮU PHONG',     phone: '0983830419',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 48.8, y: 40.0 },
+      { id: 16, name: 'NGUYỄN HỮU PHONG',     phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 48.8, y: 40.0 },
       { id: 17, name: 'NGUYỄN VIỆT PHƯƠNG',   phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 52.5, y: 40.2 },
       { id: 18, name: 'HÀ MẠNH HÙNG',         phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 59.2, y: 34.0 },
       { id: 19, name: 'NGUYỄN HOÀI NAM',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 57.5, y: 39.8 },
       { id: 20, name: 'NGUYỄN TRẦN HIẾU',     phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 66.8, y: 34.8 },
       { id: 21, name: 'PHẠM ANH LINH',        phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 60.8, y: 42.5 },
       { id: 22, name: 'TRẦN HỒNG DƯƠNG',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 64.0, y: 43.2 },
-      { id: 23, name: 'NGUYỄN HỒNG LONG',     phone: '0988388380',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 67.8, y: 42.5 },
-      { id: 24, name: 'TRẦN QUỐC THÀNH',      phone: '0989193083',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 71.5, y: 41.5 },
+      { id: 23, name: 'NGUYỄN HỒNG LONG',     phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 67.8, y: 42.5 },
+      { id: 24, name: 'TRẦN QUỐC THÀNH',      phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 71.5, y: 41.5 },
       { id: 25, name: 'TRẦN LÊ NGỌC',         phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 75.2, y: 44.5 },
-      { id: 26, name: 'TRẦN KHÁNH DUY',       phone: '0934.567.396',   location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 78.8, y: 41.0 },
+      { id: 26, name: 'TRẦN KHÁNH DUY',       phone: '',   location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 78.8, y: 41.0 },
       { id: 27, name: 'CAO VĂN VIỆT',         phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 83.2, y: 43.0 },
       { id: 28, name: 'BÙI VĂN HÀ',           phone: '',               location: 'HẢI PHÒNG',  registered: false, guests: 0, message: '', avatar: '', x: 89.8, y: 41.2 },
       { id: 29, name: 'NGUYỄN HOÀNG HƯNG',    phone: '',               location: 'HẢI PHÒNG',  registered: false, guests: 0, message: '', avatar: '', x: 94.8, y: 43.5 },
-      { id: 30, name: 'NGUYỄN THỊ THU HÀ',    phone: '0912282993',     location: 'HẢI DƯƠNG',  registered: false, guests: 0, message: '', avatar: '', x: 37.4, y: 47.2 },
-      { id: 31, name: 'NGUYỄN THỊ THANH HẰNG',phone: '0916238688',     location: 'HẢI DƯƠNG',  registered: false, guests: 0, message: '', avatar: '', x: 20.5, y: 65.5 },
-      { id: 32, name: 'ĐOÀN QUANG TÚ',        phone: '0969505444',     location: 'NINH BÌNH',  registered: false, guests: 0, message: '', avatar: '', x: 42.0, y: 42.8 },
-      { id: 33, name: 'HÒA QUANG TÙNG',       phone: '0982181283',     location: 'THÁI BÌNH',  registered: false, guests: 0, message: '', avatar: '', x: 17.2, y: 52.8 },
-      { id: 34, name: 'PHẠM VĨNH THẮNG',      phone: '0912729207',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 13.8, y: 67.5 },
-      { id: 35, name: 'NGUYỄN QUANG VINH',    phone: '0917727886',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 31.8, y: 66.8 },
-      { id: 36, name: 'NGUYỄN XUÂN HÀO',      phone: '0987588811',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 36.2, y: 60.5 },
-      { id: 37, name: 'NGUYỄN THÀNH LUYỆN',   phone: '0989860681',     location: 'BẮC GIANG',  registered: false, guests: 0, message: '', avatar: '', x: 43.5, y: 64.2 },
-      { id: 38, name: 'NGUYỄN HOÀNG HIỆP',    phone: '0977.90.90.72',  location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 48.5, y: 49.5 },
+      { id: 30, name: 'NGUYỄN THỊ THU HÀ',    phone: '',     location: 'HẢI DƯƠNG',  registered: false, guests: 0, message: '', avatar: '', x: 37.4, y: 47.2 },
+      { id: 31, name: 'NGUYỄN THỊ THANH HẰNG',phone: '',     location: 'HẢI DƯƠNG',  registered: false, guests: 0, message: '', avatar: '', x: 20.5, y: 65.5 },
+      { id: 32, name: 'ĐOÀN QUANG TÚ',        phone: '',     location: 'NINH BÌNH',  registered: false, guests: 0, message: '', avatar: '', x: 42.0, y: 42.8 },
+      { id: 33, name: 'HÒA QUANG TÙNG',       phone: '',     location: 'THÁI BÌNH',  registered: false, guests: 0, message: '', avatar: '', x: 17.2, y: 52.8 },
+      { id: 34, name: 'PHẠM VĨNH THẮNG',      phone: '',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 13.8, y: 67.5 },
+      { id: 35, name: 'NGUYỄN QUANG VINH',    phone: '',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 31.8, y: 66.8 },
+      { id: 36, name: 'NGUYỄN XUÂN HÀO',      phone: '',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 36.2, y: 60.5 },
+      { id: 37, name: 'NGUYỄN THÀNH LUYỆN',   phone: '',     location: 'BẮC GIANG',  registered: false, guests: 0, message: '', avatar: '', x: 43.5, y: 64.2 },
+      { id: 38, name: 'NGUYỄN HOÀNG HIỆP',    phone: '',  location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 48.5, y: 49.5 },
       { id: 39, name: 'CAO TIẾN TRÌNH',       phone: '',               location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 53.5, y: 54.5 },
       { id: 40, name: 'LÊ TUẤN ANH',          phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 64.8, y: 57.5 },
       { id: 41, name: 'TẠ NGỌC SƠN',          phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 69.8, y: 53.5 },
       { id: 42, name: 'NGHIÊM TUẤN TRƯỜNG',   phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 68.8, y: 63.0 },
-      { id: 43, name: 'TRẦN VĂN PHÚ',         phone: '0982207266',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 73.5, y: 61.5 },
-      { id: 44, name: 'NGÔ NGỌC DŨNG',        phone: '0976567345',     location: 'LÀO CAI',    registered: false, guests: 0, message: '', avatar: '', x: 79.0, y: 53.5 },
-      { id: 45, name: 'LÊ ĐẠI THÀNH CHUNG',   phone: '0904562398',     location: '',           registered: false, guests: 0, message: '', avatar: '', x: 60.2, y: 75.0 }
+      { id: 43, name: 'TRẦN VĂN PHÚ',         phone: '',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 73.5, y: 61.5 },
+      { id: 44, name: 'NGÔ NGỌC DŨNG',        phone: '',     location: 'LÀO CAI',    registered: false, guests: 0, message: '', avatar: '', x: 79.0, y: 53.5 },
+      { id: 45, name: 'LÊ ĐẠI THÀNH CHUNG',   phone: '',     location: '',           registered: false, guests: 0, message: '', avatar: '', x: 60.2, y: 75.0 }
     ];
 
     // Quản lý đường dẫn 4 ảnh đính kèm để đồng bộ toàn trang & hỗ trợ đổi ảnh offline
@@ -2259,4 +2266,4 @@ function doPost(e) {
     });
   </script>
 </body>
-</html>
+</html>
