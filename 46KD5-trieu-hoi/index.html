@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Vẽ Ký Ức | Họp Lớp 46KD5 - Khoa Kiến Trúc - ĐH Xây Dựng</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Be Vietnam Pro, JetBrains Mono, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blueprint: '#0a192f',
+            blueprintLight: '#112240',
+            blueprintLine: '#233554',
+            cadCyan: '#64ffda',
+            cadBlue: '#38bdf8',
+            tracing: '#f8f6f0',
+            tracingDark: '#ece8dc',
+            ink: '#1e293b',
+            stampRed: '#d92626',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Nền lưới kỹ thuật Blueprint */
+    .bg-blueprint-grid {
+      background-color: #0a192f;
+      background-image: 
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+
+    /* Nền giấy can mờ (Tracing Paper) */
+    .bg-tracing-paper {
+      background-color: #f8f6f0;
+      background-image: 
+        radial-gradient(#d6d1c4 0.75px, transparent 0.75px),
+        linear-gradient(rgba(30, 41, 59, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.03) 1px, transparent 1px);
+      background-size: 16px 16px, 40px 40px, 40px 40px;
+    }
+
+    /* Hiệu ứng ảnh Blueprint xanh-trắng cho Layer nền */
+    .blueprint-photo-filter {
+      filter: grayscale(100%) contrast(135%) brightness(85%) sepia(100%) hue-rotate(185deg) saturate(380%);
+      opacity: 0.78;
+    }
+
+    /* Hiệu ứng khung chọn chuẩn CAD 4 góc vuông */
+    .cad-corners {
+      position: relative;
+    }
+    .cad-corners::before, .cad-corners::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: #64ffda;
+      pointer-events: none;
+    }
+    .cad-corners::before {
+      top: -2px; left: -2px;
+      border-top: 2px solid #64ffda;
+      border-left: 2px solid #64ffda;
+    }
+    .cad-corners::after {
+      bottom: -2px; right: -2px;
+      border-bottom: 2px solid #64ffda;
+      border-right: 2px solid #64ffda;
+    }
+
+    /* Animation đóng dấu đỏ CỘP! */
+    @keyframes stampSlam {
+      0% {
+        transform: scale(3.2) rotate(-18deg);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(0.92) rotate(-8deg);
+        opacity: 1;
+      }
+      80% {
+        transform: scale(1.04) rotate(-8deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(-8deg);
+        opacity: 1;
+      }
+    }
+    .animate-stamp {
+      animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng rung nhẹ màn hình khi đóng dấu */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 4px); }
+      40% { transform: translate(5px, -4px); }
+      60% { transform: translate(-3px, 3px); }
+      80% { transform: translate(3px, -2px); }
+    }
+    .shake-screen {
+      animation: screenShake 0.35s ease-in-out;
+    }
+
+    /* Vòng sáng tỏa ra khi vừa đăng ký xong */
+    @keyframes pulseGlow {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.8); }
+      70% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.4; box-shadow: 0 0 0 24px rgba(100, 255, 218, 0); }
+      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+    }
+    .hotspot-just-registered::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 44px; height: 44px;
+      border-radius: 9999px;
+      border: 2px solid #64ffda;
+      animation: pulseGlow 1.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    /* Thanh trượt so sánh Xưa - Nay */
+    .compare-slider-container {
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a192f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #233554;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body class="bg-blueprint text-slate-100 font-sans antialiased selection:bg-cadCyan selection:text-blueprint overflow-x-hidden">
+
+  <!-- Canvas Pháo Giấy Kiến Trúc (Thước T, Compa, Máy bay giấy, Bút chì) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[100] hidden"></canvas>
+
+  <!-- Overlay Đóng Dấu Đỏ "ĐÃ DUYỆT ĐỒ ÁN HỌP LỚP" -->
+  <div id="stampOverlay" class="fixed inset-0 z-[95] hidden items-center justify-center bg-blueprint/75 backdrop-blur-sm p-4">
+    <div id="stampBox" class="relative border-[6px] border-stampRed rounded-xl px-6 py-5 sm:px-10 sm:py-7 bg-tracing/95 shadow-2xl text-center max-w-md w-full transform -rotate-6">
+      <div class="border-2 border-dashed border-stampRed/70 rounded-lg p-4 sm:p-5">
+        <div class="font-mono text-xs sm:text-sm tracking-[0.25em] text-stampRed font-bold uppercase mb-1">
+          ĐH XÂY DỰNG • KHOA KIẾN TRÚC
+        </div>
+        <div class="font-mono text-2xl sm:text-4xl font-extrabold text-stampRed tracking-wider leading-tight uppercase">
+          ĐÃ DUYỆT ĐỒ ÁN<br/>HỌP LỚP
+        </div>
+        <div class="mt-2 pt-2 border-t-2 border-stampRed/40 flex items-center justify-between font-mono text-xs sm:text-sm font-bold text-stampRed">
+          <span>LỚP: 46KD5</span>
+          <span id="stampMemberName" class="truncate max-w-[180px]">THÀNH VIÊN</span>
+          <span>19-20/12/2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- Navigation Bar (Thanh công cụ CAD) -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-blueprint/90 backdrop-blur-md border-b border-blueprintLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg border border-cadCyan/60 bg-blueprintLight flex items-center justify-center font-mono font-bold text-cadCyan text-sm group-hover:bg-cadCyan group-hover:text-blueprint transition-colors">
+          46
+        </div>
+        <div>
+          <div class="font-mono font-bold text-sm sm:text-base tracking-wider text-white leading-none">BẢN VẼ KÝ ỨC</div>
+          <div class="font-mono text-[10px] sm:text-xs text-cadBlue/80 mt-0.5">46KD5 • KIẾN TRÚC • ĐHXD</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-slate-300">
+        <a href="#blueprint-photo" class="hover:text-cadCyan transition-colors">01. Bản Vẽ Tập Thể</a>
+        <a href="#compare" class="hover:text-cadCyan transition-colors">02. Xưa &amp; Nay</a>
+        <a href="#gallery" class="hover:text-cadCyan transition-colors">03. Thư Viện Ảnh</a>
+        <a href="#register" class="hover:text-cadCyan transition-colors">04. Nộp Đồ Án</a>
+        <a href="#schedule" class="hover:text-cadCyan transition-colors">05. Lịch Trình &amp; DS</a>
+      </nav>
+
+      <a href="#register" class="px-3.5 py-2 rounded-lg bg-stampRed hover:bg-red-700 text-white font-mono text-xs font-bold tracking-wider transition-all shadow-lg shadow-red-900/30 active:scale-95">
+        NỘP ĐỒ ÁN NGAY
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION: GIẤY CAN KÝ ỨC & KHUNG TÊN BẢN VẼ ==================== -->
+  <section id="hero" class="relative min-h-screen pt-20 pb-12 flex flex-col justify-between bg-blueprint-grid overflow-hidden">
+    
+    <!-- Lớp ảnh tập thể cũ phía sau (hiện rõ ngay từ đầu và sắc nét hơn khi cuộn xuống) -->
+    <div id="heroBgPhoto" class="absolute inset-0 z-0 transition-opacity duration-300" style="opacity: 0.42;">
+      <img 
+        data-photo-slot="groupOld"
+        src="1796570486104_6310944066871847589_g3356198135444739234_5db4f203934ea9d1895386903045af31.jpg" 
+        alt="Ảnh tập thể lớp 46KD5 xưa" 
+        class="w-full h-full object-cover object-center contrast-105"
+        onerror="this.src='https://placehold.co/1600x900/0a192f/64ffda?text=46KD5+Ky+Uc+Xua'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-blueprint/75 via-blueprint/45 to-blueprint"></div>
+    </div>
+
+    <!-- Lớp Giấy Can Mờ & Nét Vẽ CAD (mờ dần khi cuộn chuột xuống - Scroll Morph) -->
+    <div id="tracingOverlay" class="absolute inset-0 z-10 pointer-events-none transition-opacity duration-200 bg-tracing/10 backdrop-blur-[1px]">
+      <!-- Đường nét kiến trúc SVG trang trí -->
+      <svg class="w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="cadCross" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#64ffda" stroke-width="0.5" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="2" fill="#64ffda"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#cadCross)" />
+        <!-- Đường gióng kích thước hai bên -->
+        <line x1="24" y1="80" x2="24" y2="90%" stroke="#38bdf8" stroke-width="1" stroke-dasharray="6 4"/>
+        <line x1="18" y1="80" x2="30" y2="80" stroke="#38bdf8" stroke-width="1"/>
+        <text x="32" y="110" fill="#64ffda" font-family="JetBrains Mono" font-size="10">EL. +2026.12</text>
+      </svg>
+    </div>
+
+    <!-- Nội dung chính Hero -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 w-full my-auto py-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cadCyan/40 bg-blueprintLight/80 font-mono text-xs text-cadCyan mb-5">
+          <span class="w-2 h-2 rounded-full bg-cadCyan animate-ping"></span>
+          <span>BẢN VẼ THI CÔNG SỐ: 46KD5-2026 • HỌP LỚP ĐẠI HỌC</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight">
+          Bản Vẽ <span class="text-cadCyan italic">Ký Ức</span>
+        </h1>
+        
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          Từ những đêm thức trắng chạy đồ án, mùi giấy can và nét bút kim thời sinh viên Khoa Kiến trúc – ĐH Xây dựng... 
+          Hãy cùng nhau <strong class="text-white">tô màu hoàn thiện</strong> bức tranh thanh xuân 46KD5 tại <strong class="text-cadCyan">Dao's Villa, Ba Vì</strong>!
+        </p>
+
+        <!-- Đồng hồ đếm ngược phong cách kích thước CAD -->
+        <div class="mt-8 inline-block w-full sm:w-auto">
+          <div class="font-mono text-[11px] text-cadBlue uppercase tracking-widest mb-2 flex items-center gap-2">
+            <span>|&lt;--- ĐẾM NGƯỢC ĐẾN 08:00 NGÀY 19/12/2026 ---&gt;|</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 bg-blueprintLight/85 border border-blueprintLine rounded-xl p-3 sm:p-4 backdrop-blur-md">
+            <div class="text-center px-2 py-1 border-r border-blueprintLine">
+              <div id="cd-days" class="font-mono text-2xl sm:text-4xl font-bold text-cadCyan">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 mt-1">NGÀY</div>
+            </div>
+            <div class="text-center px-2 py-1 border-r border-blueprintLine">
+              <div id="cd-hours" class="font-mono text-2xl sm:text-4xl font-bold text-white">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 mt-1">GIỜ</div>
+            </div>
+            <div class="text-center px-2 py-1 border-r border-blueprintLine">
+              <div id="cd-mins" class="font-mono text-2xl sm:text-4xl font-bold text-white">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 mt-1">PHÚT</div>
+            </div>
+            <div class="text-center px-2 py-1">
+              <div id="cd-secs" class="font-mono text-2xl sm:text-4xl font-bold text-cadBlue">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 mt-1">GIÂY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ hoàn thiện bản vẽ -->
+        <div class="mt-7 max-w-xl bg-blueprintLight/80 border border-blueprintLine rounded-xl p-4 backdrop-blur-md">
+          <div class="flex items-center justify-between font-mono text-xs sm:text-sm mb-2 gap-2">
+            <span class="text-slate-300">TỶ LỆ HOÀN THIỆN BẢN VẼ:</span>
+            <span class="font-bold text-cadCyan"><span id="heroRegCount">1</span> / 45 THÀNH VIÊN (<span id="heroRegPercent">2</span>%)</span>
+          </div>
+          <div class="w-full h-3 bg-blueprint rounded-full overflow-hidden border border-blueprintLine">
+            <div id="heroProgressBar" class="h-full bg-gradient-to-r from-cadBlue to-cadCyan transition-all duration-700 rounded-full" style="width: 2.2%;"></div>
+          </div>
+          <!-- Thanh trạng thái đồng bộ Google Sheets -->
+          <div class="mt-2.5 flex items-center justify-between gap-2 font-mono text-[11px]">
+            <span id="cloudSyncStatus" class="text-slate-400 flex items-center gap-1.5">
+              <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span id="cloudSyncText">Chế độ lưu cục bộ (Chưa nối Google Sheets)</span>
+            </span>
+            <button type="button" id="manualSyncBtn" class="px-2 py-0.5 rounded bg-blueprint border border-blueprintLine hover:border-cadCyan text-cadBlue hover:text-cadCyan transition-colors hidden">
+              ↻ Đồng bộ
+            </button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <a href="#blueprint-photo" class="px-5 py-2.5 rounded-lg bg-cadCyan hover:bg-teal-300 text-blueprint font-mono text-xs sm:text-sm font-bold transition-all shadow-lg shadow-cadCyan/20">
+              KHÁM PHÁ ẢNH TẬP THỂ 2 LỚP ↓
+            </a>
+            <a href="#register" class="px-5 py-2.5 rounded-lg border border-cadCyan/60 hover:bg-cadCyan/10 text-cadCyan font-mono text-xs sm:text-sm font-bold transition-all">
+              ĐIỂM DANH NGAY
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Khung Tên Bản Vẽ chuẩn sinh viên ĐH Xây Dựng (Title Block) -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 w-full mt-6">
+      <div class="ml-auto max-w-2xl border-2 border-cadBlue/60 bg-blueprint/90 backdrop-blur-md font-mono text-[11px] sm:text-xs text-slate-200 shadow-xl">
+        <div class="grid grid-cols-12 border-b border-cadBlue/50">
+          <div class="col-span-7 sm:col-span-8 p-2 sm:p-2.5 border-r border-cadBlue/50 font-bold text-white">
+            TRƯỜNG ĐẠI HỌC XÂY DỰNG • KHOA KIẾN TRÚC
+          </div>
+          <div class="col-span-5 sm:col-span-4 p-2 sm:p-2.5 text-cadCyan font-bold text-center">
+            LỚP: 46KD5
+          </div>
+        </div>
+        <div class="grid grid-cols-12 border-b border-cadBlue/50">
+          <div class="col-span-8 p-2 sm:p-2.5 border-r border-cadBlue/50">
+            <span class="text-slate-400">ĐỒ ÁN:</span> <strong class="text-amber-300">HỌP LỚP 2026 - BẢN VẼ KÝ ỨC</strong>
+          </div>
+          <div class="col-span-4 p-2 sm:p-2.5 text-center">
+            <span class="text-slate-400">TỶ LỆ:</span> 1:1 THANH XUÂN
+          </div>
+        </div>
+        <div class="grid grid-cols-12">
+          <div class="col-span-8 p-2 sm:p-2.5 border-r border-cadBlue/50">
+            <span class="text-slate-400">ĐỊA ĐIỂM:</span> Dao's Villa, Ba Vì, Hà Nội
+          </div>
+          <div class="col-span-4 p-2 sm:p-2.5 text-center text-cadCyan">
+            19 - 20 / 12 / 2026
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ĐIỂM NHẤN: ẢNH TẬP THỂ TƯƠNG TÁC 2 LAYER ==================== -->
+  <section id="blueprint-photo" class="py-16 sm:py-24 bg-blueprint border-t border-blueprintLine relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      
+      <!-- Tiêu đề mục -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="font-mono text-xs text-cadCyan tracking-widest uppercase mb-2">
+            // LAYER 01: BLUEPRINT &nbsp;|&nbsp; LAYER 02: REAL COLOR
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Ảnh Tập Thể 46KD5 – Tô Màu Ký Ức
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+            Người chưa đăng ký hiện dưới dạng nét phác thảo xanh-trắng (Blueprint). 
+            Người đã xác nhận sẽ <strong class="text-cadCyan">bừng sáng màu thật</strong>. 
+            Bấm vào từng điểm để xem thông tin, hoặc <strong class="text-amber-300">giữ chuột và kéo ô sáng</strong> đặt về đúng khuôn mặt của bạn!
+          </p>
+        </div>
+
+        <!-- Thanh công cụ: Chuyển Bản vẽ Xưa/Nay + Tìm kiếm + Chuyển chế độ xem -->
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto">
+          <!-- Tab chuyển đổi góc nhìn Bản vẽ Xưa / Bản vẽ Nay -->
+          <div class="inline-flex rounded-lg bg-blueprintLight border border-blueprintLine p-1 font-mono text-xs">
+            <button type="button" id="tabPhotoOld" class="px-3 py-1.5 rounded-md bg-cadCyan text-blueprint font-bold transition-all">
+              Bản vẽ Xưa
+            </button>
+            <button type="button" id="tabPhotoNew" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white font-bold transition-all">
+              Bản vẽ Nay
+            </button>
+          </div>
+
+          <div class="relative flex-1 sm:w-56">
+            <input 
+              type="text" 
+              id="photoSearchInput" 
+              placeholder="Tìm tên bạn trên bản vẽ..." 
+              class="w-full pl-9 pr-3 py-2.5 rounded-lg bg-blueprintLight border border-blueprintLine text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cadCyan font-mono"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <!-- Gợi ý tìm kiếm -->
+            <div id="photoSearchResults" class="absolute left-0 right-0 top-full mt-1 bg-blueprintLight border border-cadCyan/50 rounded-lg shadow-2xl z-40 max-h-56 overflow-y-auto hidden"></div>
+          </div>
+
+          <button 
+            id="toggleViewModeBtn" 
+            class="px-4 py-2.5 rounded-lg border border-cadCyan/60 bg-blueprintLight hover:bg-cadCyan/15 text-cadCyan font-mono text-xs font-bold whitespace-nowrap transition-all flex items-center justify-center gap-2"
+          >
+            <span id="viewModeDot" class="w-2.5 h-2.5 rounded-full bg-cadBlue"></span>
+            <span id="viewModeText">XEM THỬ TOÀN MÀU</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung Ảnh Tập Thể Tương Tác 2 Layer -->
+      <div class="relative rounded-2xl border-2 border-cadBlue/50 bg-[#071324] p-2 sm:p-3 shadow-2xl">
+        <!-- Thanh tọa độ CAD phía trên khung ảnh -->
+        <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-blueprintLine font-mono text-[11px] text-slate-400">
+          <div class="flex items-center gap-3">
+            <span id="viewportFileName" class="text-cadCyan font-bold">VIEWPORT: 46KD5_GROUP_OLD.DWG</span>
+            <span class="hidden sm:inline">|</span>
+            <span class="hidden sm:inline">45 HOTSPOTS ACTIVE</span>
+          </div>
+          <div id="cadCoordsDisplay" class="text-cadCyan font-semibold">
+            X: 000.0 &nbsp;|&nbsp; Y: 000.0
+          </div>
+        </div>
+
+        <!-- Container chính chứa 2 Layer ảnh + SVG Mask + Hotspots -->
+        <div id="interactivePhotoStage" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-blueprint select-none cursor-crosshair">
+          
+          <!-- LAYER 1 (NỀN): Ảnh Blueprint xanh-trắng (Chưa đăng ký) -->
+          <img 
+            id="blueprintBaseImg"
+            src="1796570486104_6310944066871847589_g3356198135444739234_5db4f203934ea9d1895386903045af31.jpg" 
+            alt="Ảnh tập thể 46KD5 - Chế độ Blueprint" 
+            class="absolute inset-0 w-full h-full object-cover blueprint-photo-filter pointer-events-none"
+          />
+          <!-- Lớp lưới CAD mỏng phủ lên ảnh Blueprint -->
+          <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(rgba(100,255,218,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(100,255,218,0.2) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+          <!-- LAYER 2 (TRÊN): Ảnh màu thật được cắt mặt nạ SVG cho những người ĐÃ ĐĂNG KÝ -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="12" />
+              </filter>
+              <mask id="registeredMask">
+                <!-- Mặc định ẩn hết (màu đen) -->
+                <rect x="0" y="0" width="1000" height="562.5" fill="black" />
+                <!-- Các vùng tròn/oval phát sáng mềm (màu trắng) sẽ được JS vẽ vào đây -->
+                <g id="maskShapesGroup" filter="url(#softGlow)"></g>
+              </mask>
+            </defs>
+            <image 
+              id="fullColorLayerImg"
+              href="1796570486104_6310944066871847589_g3356198135444739234_5db4f203934ea9d1895386903045af31.jpg" 
+              x="0" y="0" width="1000" height="562.5" 
+              preserveAspectRatio="xMidYMid slice"
+              mask="url(#registeredMask)"
+            />
+          </svg>
+
+          <!-- Thước gióng chữ thập CAD (Crosshair) chạy theo chuột -->
+          <div id="crosshairX" class="absolute left-0 right-0 h-[1px] bg-cadCyan/50 pointer-events-none hidden z-20"></div>
+          <div id="crosshairY" class="absolute top-0 bottom-0 w-[1px] bg-cadCyan/50 pointer-events-none hidden z-20"></div>
+
+          <!-- Container chứa 45 điểm tương tác (Hotspots) -->
+          <div id="hotspotsLayer" class="absolute inset-0 z-30"></div>
+        </div>
+
+        <!-- Chú thích nhanh phía dưới ảnh -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 px-2 font-mono text-xs text-slate-300">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-cadCyan border border-white shadow-[0_0_8px_#64ffda]"></span>
+              Đã nộp bài (Hiện màu thật)
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-blueprintLight border border-cadBlue/80"></span>
+              Chưa nộp bài (Bấm để triệu hồi)
+            </span>
+          </div>
+          <div class="text-slate-400">
+            * Mẹo: Bấm để xem thẻ thông tin • <strong class="text-cadCyan">Giữ &amp; kéo thả</strong> chấm tròn để di chuyển ô sáng về đúng khuôn mặt của bạn
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal / Popover Chi Tiết Thành Viên Khi Bấm Vào Hotspot -->
+  <div id="memberModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-blueprint/80 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-md bg-blueprintLight border-2 border-cadCyan/60 rounded-2xl p-5 sm:p-6 shadow-2xl cad-corners">
+      <button id="closeMemberModal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-blueprint hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-mono text-sm">
+        ✕
+      </button>
+
+      <!-- Header tọa độ -->
+      <div class="font-mono text-[11px] text-cadBlue mb-1" id="modalCoordLabel">COORD: X 00.0 | Y 00.0 • STT #01</div>
+      
+      <div class="flex items-start justify-between gap-3 pr-8">
+        <div>
+          <h3 id="modalMemberName" class="font-serif text-2xl font-bold text-white">HỌ VÀ TÊN</h3>
+          <p id="modalMemberMeta" class="font-mono text-xs text-slate-300 mt-1">Nơi ở • SĐT</p>
+        </div>
+      </div>
+
+      <!-- Trạng thái ĐÃ ĐĂNG KÝ -->
+      <div id="modalRegisteredContent" class="mt-4 hidden">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-stampRed bg-stampRed/15 text-stampRed font-mono text-xs font-bold mb-4">
+          <span>★ ĐÃ DUYỆT ĐỒ ÁN HỌP LỚP</span>
+        </div>
+
+        <div id="modalAvatarBox" class="mb-4 hidden">
+          <div class="font-mono text-[11px] text-cadCyan mb-1.5">ẢNH HIỆN TẠI (SO SÁNH XƯA - NAY):</div>
+          <img id="modalAvatarImg" src="" alt="Ảnh hiện tại" class="w-full h-48 object-cover rounded-xl border border-cadCyan/40" />
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-blueprint border border-blueprintLine">
+          <div class="font-mono text-[10px] text-slate-400 uppercase mb-1">Lời nhắn gửi lớp 46KD5:</div>
+          <p id="modalMemberMessage" class="text-sm text-slate-100 italic">"..."</p>
+        </div>
+      </div>
+
+      <!-- Trạng thái CHƯA ĐĂNG KÝ -->
+      <div id="modalUnregisteredContent" class="mt-4 hidden">
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-sm mb-4">
+          <div class="font-mono font-bold text-amber-300 mb-1">⚠ CHƯA NỘP BÀI!</div>
+          <p>Bạn này vẫn đang ở dạng nét phác thảo Blueprint. Bấm nút bên dưới để copy tin nhắn réo tên cực gắt dán vào nhóm Zalo lớp nhé!</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="modalCopyZaloBtn" class="flex-1 py-2.5 px-4 rounded-lg bg-cadCyan hover:bg-teal-300 text-blueprint font-mono text-xs font-bold transition-all flex items-center justify-center gap-2">
+            <span>COPY LINK TRIỆU HỒI ZALO</span>
+          </button>
+          <button id="modalQuickRegisterBtn" class="py-2.5 px-4 rounded-lg border border-cadBlue/60 hover:bg-cadBlue/15 text-cadBlue font-mono text-xs font-bold transition-all">
+            ĐĂNG KÝ NGAY
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. GÓC SO SÁNH "XƯA & NAY" (SLIDER LẬT GIẤY CAN) ==================== -->
+  <section id="compare" class="py-16 sm:py-24 bg-tracing-paper text-ink border-t border-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="font-mono text-xs font-bold text-stampRed tracking-widest uppercase mb-2">
+          // TRACING PAPER COMPARISON
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-blueprint">
+          Lật Giấy Can: Xưa &amp; Nay
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">
+          Kéo thanh thước kỹ thuật sang trái hoặc phải để ngắm nhìn thanh xuân rực rỡ của 46KD5 qua từng năm tháng.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Khung so sánh 1: Tập thể Xưa & Nay -->
+        <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-xl border border-slate-200">
+          <div class="flex items-center justify-between font-mono text-xs text-slate-500 mb-2.5 px-1">
+            <span class="font-bold text-blueprint">01. TẬP THỂ 46KD5</span>
+            <span>XƯA ◄──► NAY</span>
+          </div>
+          <div class="compare-slider-container relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-900" data-compare-slider>
+            <!-- Ảnh Nay (Nền) -->
+            <img 
+              data-photo-slot="groupNew"
+              src="1794672159079_1985299604417888188_g3356198135444739234_f32c7e9c168a6835b12efa9913380f10.jpg" 
+              alt="Tập thể 46KD5 hiện tại" 
+              class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            />
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-blueprint/80 text-cadCyan font-mono text-[11px] font-bold backdrop-blur-sm">NAY</span>
+
+            <!-- Ảnh Xưa (Lớp cắt) -->
+            <div class="compare-before-wrap absolute inset-0 overflow-hidden" style="width: 50%;">
+              <img 
+                data-photo-slot="groupOld"
+                src="1796570486104_6310944066871847589_g3356198135444739234_5db4f203934ea9d1895386903045af31.jpg" 
+                alt="Tập thể 46KD5 ngày xưa" 
+                class="compare-before-img absolute inset-0 w-full h-full object-cover max-w-none pointer-events-none"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-tracing/90 text-blueprint font-mono text-[11px] font-bold shadow">XƯA</span>
+            </div>
+
+            <!-- Thanh thước kỹ thuật kéo trượt -->
+            <div class="compare-handle absolute top-0 bottom-0 w-1 bg-cadCyan cursor-ew-resize z-20 flex items-center justify-center shadow-[0_0_12px_rgba(0,0,0,0.6)]" style="left: 50%;">
+              <div class="w-10 h-10 rounded-full bg-blueprint border-2 border-cadCyan text-cadCyan flex items-center justify-center shadow-lg font-mono text-xs font-bold">
+                ◄►
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung so sánh 2: Nhóm nữ Xưa & Bên bể bơi Nay -->
+        <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-xl border border-slate-200">
+          <div class="flex items-center justify-between font-mono text-xs text-slate-500 mb-2.5 px-1">
+            <span class="font-bold text-blueprint">02. HỘI CHỊ EM &amp; KỶ NIỆM</span>
+            <span>XƯA ◄──► NAY</span>
+          </div>
+          <div class="compare-slider-container relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-900" data-compare-slider>
+            <!-- Ảnh Nay (Bể bơi phao hồng hạc) -->
+            <img 
+              data-photo-slot="poolNew"
+              src="1795494072968_7738956724792009815_g3356198135444739234_748f59245e78131ee6702b771108752c.jpg" 
+              alt="Nhóm bên bể bơi hiện tại" 
+              class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+            />
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-blueprint/80 text-cadCyan font-mono text-[11px] font-bold backdrop-blur-sm">NAY</span>
+
+            <!-- Ảnh Xưa (Thảm đỏ) -->
+            <div class="compare-before-wrap absolute inset-0 overflow-hidden" style="width: 50%;">
+              <img 
+                data-photo-slot="girlsOld"
+                src="1796570445484_6310944066871847589_g3356198135444739234_6dd295a988617e7268d192f722b859e4.jpg" 
+                alt="Nhóm nữ ngày xưa" 
+                class="compare-before-img absolute inset-0 w-full h-full object-cover max-w-none pointer-events-none"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-tracing/90 text-blueprint font-mono text-[11px] font-bold shadow">XƯA</span>
+            </div>
+
+            <!-- Thanh thước kỹ thuật kéo trượt -->
+            <div class="compare-handle absolute top-0 bottom-0 w-1 bg-cadCyan cursor-ew-resize z-20 flex items-center justify-center shadow-[0_0_12px_rgba(0,0,0,0.6)]" style="left: 50%;">
+              <div class="w-10 h-10 rounded-full bg-blueprint border-2 border-cadCyan text-cadCyan flex items-center justify-center shadow-lg font-mono text-xs font-bold">
+                ◄►
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3.5. THƯ VIỆN BẢN VẼ KÝ ỨC (GALLERY 4 ẢNH + LIGHTBOX) ==================== -->
+  <section id="gallery" class="py-16 sm:py-24 bg-blueprint border-t border-blueprintLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="font-mono text-xs text-cadCyan tracking-widest uppercase mb-2">
+            // ARCHIVE DRAWINGS • KT-01 TO KT-04
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Thư Viện Bản Vẽ Ký Ức
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+            4 khung hình kỷ niệm quý giá của tập thể 46KD5. Bấm vào từng bản vẽ để phóng to toàn màn hình.
+          </p>
+        </div>
+
+        <!-- Ghi chú nhỏ & Nút đổi ảnh từ máy khi xem offline -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="openLocalPhotoManagerBtn" class="px-3.5 py-2 rounded-lg bg-blueprintLight border border-cadCyan/50 hover:bg-cadCyan/15 text-cadCyan font-mono text-xs font-bold transition-all flex items-center gap-2">
+            <span>📁 Đổi ảnh từ máy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 4 ảnh bản vẽ kỹ thuật -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- KT-01 -->
+        <div class="group bg-blueprintLight/80 border-2 border-cadBlue/40 hover:border-cadCyan rounded-2xl p-3 transition-all shadow-xl">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-blueprint cursor-zoom-in" onclick="openLightbox('groupOld')">
+            <img 
+              data-photo-slot="groupOld"
+              src="1796570486104_6310944066871847589_g3356198135444739234_5db4f203934ea9d1895386903045af31.jpg" 
+              alt="KT-01: Tập thể 46KD5 ngày xưa" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-blueprint/90 border border-cadCyan/60 font-mono text-xs font-bold text-cadCyan">KT-01</span>
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between gap-2 font-mono text-xs">
+            <div>
+              <div class="font-bold text-white text-sm font-sans">Tập Thể 46KD5 Thời Sinh Viên</div>
+              <div class="text-slate-400 text-[11px] mt-0.5">TỶ LỆ: 1:100 • HỘI TRƯỜNG ĐH XÂY DỰNG</div>
+            </div>
+            <label class="cursor-pointer px-2.5 py-1.5 rounded bg-blueprint border border-blueprintLine hover:border-cadCyan text-slate-300 hover:text-cadCyan text-[11px] transition-colors shrink-0">
+              Đổi ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleReplaceSlotPhoto(event, 'groupOld')" />
+            </label>
+          </div>
+        </div>
+
+        <!-- KT-02 -->
+        <div class="group bg-blueprintLight/80 border-2 border-cadBlue/40 hover:border-cadCyan rounded-2xl p-3 transition-all shadow-xl">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-blueprint cursor-zoom-in" onclick="openLightbox('groupNew')">
+            <img 
+              data-photo-slot="groupNew"
+              src="1794672159079_1985299604417888188_g3356198135444739234_f32c7e9c168a6835b12efa9913380f10.jpg" 
+              alt="KT-02: Tập thể 46KD5 hiện tại" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-blueprint/90 border border-cadCyan/60 font-mono text-xs font-bold text-cadCyan">KT-02</span>
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between gap-2 font-mono text-xs">
+            <div>
+              <div class="font-bold text-white text-sm font-sans">Hội Ngộ Tập Thể 46KD5 Hiện Tại</div>
+              <div class="text-slate-400 text-[11px] mt-0.5">TỶ LỆ: 1:50 • KHU NGHỈ DƯỠNG MÁI NHỌN</div>
+            </div>
+            <label class="cursor-pointer px-2.5 py-1.5 rounded bg-blueprint border border-blueprintLine hover:border-cadCyan text-slate-300 hover:text-cadCyan text-[11px] transition-colors shrink-0">
+              Đổi ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleReplaceSlotPhoto(event, 'groupNew')" />
+            </label>
+          </div>
+        </div>
+
+        <!-- KT-03 -->
+        <div class="group bg-blueprintLight/80 border-2 border-cadBlue/40 hover:border-cadCyan rounded-2xl p-3 transition-all shadow-xl">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-blueprint cursor-zoom-in" onclick="openLightbox('girlsOld')">
+            <img 
+              data-photo-slot="girlsOld"
+              src="1796570445484_6310944066871847589_g3356198135444739234_6dd295a988617e7268d192f722b859e4.jpg" 
+              alt="KT-03: Nhóm nữ 46KD5 ngày xưa" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-blueprint/90 border border-cadCyan/60 font-mono text-xs font-bold text-cadCyan">KT-03</span>
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between gap-2 font-mono text-xs">
+            <div>
+              <div class="font-bold text-white text-sm font-sans">Những Bóng Hồng 46KD5 Ngày Xưa</div>
+              <div class="text-slate-400 text-[11px] mt-0.5">TỶ LỆ: 1:20 • KỶ NIỆM THẢM ĐỎ</div>
+            </div>
+            <label class="cursor-pointer px-2.5 py-1.5 rounded bg-blueprint border border-blueprintLine hover:border-cadCyan text-slate-300 hover:text-cadCyan text-[11px] transition-colors shrink-0">
+              Đổi ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleReplaceSlotPhoto(event, 'girlsOld')" />
+            </label>
+          </div>
+        </div>
+
+        <!-- KT-04 -->
+        <div class="group bg-blueprintLight/80 border-2 border-cadBlue/40 hover:border-cadCyan rounded-2xl p-3 transition-all shadow-xl">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-blueprint cursor-zoom-in" onclick="openLightbox('poolNew')">
+            <img 
+              data-photo-slot="poolNew"
+              src="1795494072968_7738956724792009815_g3356198135444739234_748f59245e78131ee6702b771108752c.jpg" 
+              alt="KT-04: Nhóm bạn bên bể bơi hiện tại" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-blueprint/90 border border-cadCyan/60 font-mono text-xs font-bold text-cadCyan">KT-04</span>
+          </div>
+          <div class="mt-3 px-1 flex items-center justify-between gap-2 font-mono text-xs">
+            <div>
+              <div class="font-bold text-white text-sm font-sans">Khoảnh Khắc Bên Bể Bơi Phao Hồng Hạc</div>
+              <div class="text-slate-400 text-[11px] mt-0.5">TỶ LỆ: 1:20 • CHUYẾN ĐI NGHỈ DƯỠNG</div>
+            </div>
+            <label class="cursor-pointer px-2.5 py-1.5 rounded bg-blueprint border border-blueprintLine hover:border-cadCyan text-slate-300 hover:text-cadCyan text-[11px] transition-colors shrink-0">
+              Đổi ảnh
+              <input type="file" accept="image/*" class="hidden" onchange="handleReplaceSlotPhoto(event, 'poolNew')" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Phóng To Ảnh Gallery -->
+  <div id="lightboxModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-blueprint/95 backdrop-blur-md p-4">
+    <button id="closeLightboxBtn" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-blueprintLight border border-cadCyan/60 text-white hover:bg-cadCyan hover:text-blueprint font-mono font-bold text-lg flex items-center justify-center transition-colors">
+      ✕
+    </button>
+    <div class="max-w-5xl w-full flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Phóng to bản vẽ" class="max-h-[80vh] w-auto rounded-xl border-2 border-cadCyan/50 shadow-2xl object-contain" />
+      <div id="lightboxCaption" class="mt-3 font-mono text-xs sm:text-sm text-cadCyan text-center"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. FORM ĐĂNG KÝ ("NỘP ĐỒ ÁN HỌP LỚP") ==================== -->
+  <section id="register" class="py-16 sm:py-24 bg-blueprint-grid border-t border-blueprintLine relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-tracing text-ink rounded-2xl shadow-2xl border-2 border-slate-300 overflow-hidden">
+        <!-- Header kiểu phiếu nộp đồ án -->
+        <div class="bg-blueprint text-white px-6 py-5 border-b-4 border-stampRed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-xs text-cadCyan tracking-widest">BIỂU MẪU XÁC NHẬN THAM GIA</div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">Nộp Đồ Án Họp Lớp 46KD5</h2>
+          </div>
+          <div class="font-mono text-xs px-3 py-1.5 rounded bg-blueprintLight border border-cadBlue/50 text-cadBlue self-start sm:self-center">
+            HẠN CHÓT: TRƯỚC 19/12/2026
+          </div>
+        </div>
+
+        <!-- Form nội dung -->
+        <form id="registrationForm" class="p-6 sm:p-8 space-y-5">
+          <!-- Chọn thành viên có ô lọc nhanh -->
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">
+              1. Chọn tên của bạn trong danh sách lớp (45 thành viên) *
+            </label>
+            <input 
+              type="text" 
+              id="memberFilterInput" 
+              placeholder="Gõ tên để lọc nhanh..." 
+              class="w-full px-3.5 py-2 mb-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-blueprint font-sans"
+            />
+            <select 
+              id="memberSelect" 
+              required
+              class="w-full px-3.5 py-2.5 rounded-lg border-2 border-slate-300 bg-white text-sm font-semibold text-blueprint focus:outline-none focus:border-blueprint"
+            >
+              <option value="">-- Chọn họ và tên của bạn --</option>
+            </select>
+          </div>
+
+          <!-- SĐT & Nơi ở hiện tại -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phoneInput" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">
+                2. Số điện thoại liên hệ
+              </label>
+              <input 
+                type="tel" 
+                id="phoneInput" 
+                placeholder="VD: 0983..." 
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-blueprint font-mono"
+              />
+            </div>
+            <div>
+              <label for="locationInput" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">
+                3. Nơi ở hiện tại
+              </label>
+              <input 
+                type="text" 
+                id="locationInput" 
+                placeholder="VD: Hà Nội, TP.HCM..." 
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-blueprint"
+              />
+            </div>
+          </div>
+
+          <!-- Số người đi cùng -->
+          <div>
+            <label for="guestsInput" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">
+              4. Số người đi cùng (Vợ/chồng, con nhỏ...)
+            </label>
+            <select 
+              id="guestsInput" 
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-blueprint"
+            >
+              <option value="0">Đi một mình (Độc hành tới bến)</option>
+              <option value="1">Đi cùng 1 người thân (+1)</option>
+              <option value="2">Đi cùng 2 người thân (+2)</option>
+              <option value="3">Cả gia đình (+3 trở lên)</option>
+            </select>
+          </div>
+
+          <!-- Lời nhắn nhủ -->
+          <div>
+            <label for="messageInput" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">
+              5. Lời nhắn gửi tới tập thể 46KD5
+            </label>
+            <textarea 
+              id="messageInput" 
+              rows="3" 
+              placeholder="VD: Chuẩn bị tinh thần ôn lại kỷ niệm thức trắng làm đồ án nhé anh em!" 
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-blueprint"
+            ></textarea>
+          </div>
+
+          <!-- Tải ảnh hiện tại (So sánh Xưa - Nay) -->
+          <div>
+            <label for="avatarFileInput" class="block font-mono text-xs font-bold uppercase text-slate-700 mb-1.5">
+              6. Ảnh chân dung hiện tại (Tùy chọn - để so sánh Xưa &amp; Nay)
+            </label>
+            <input 
+              type="file" 
+              id="avatarFileInput" 
+              accept="image/*"
+              class="block w-full text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:font-mono file:text-xs file:font-bold file:bg-blueprint file:text-cadCyan hover:file:bg-blueprintLight cursor-pointer"
+            />
+            <div id="avatarPreviewWrap" class="hidden items-center gap-3 mt-3 p-2.5 rounded-lg bg-white border border-slate-200">
+              <img id="avatarPreviewImg" src="" alt="Xem trước ảnh" class="w-14 h-14 rounded-lg object-cover border border-blueprint/30" />
+              <div class="text-xs text-slate-600 font-mono">Ảnh đã được nén gọn sẵn sàng đồng bộ lên Google Sheets!</div>
+            </div>
+          </div>
+
+          <!-- Nút Submit Đóng Dấu -->
+          <div class="pt-2">
+            <button 
+              type="submit" 
+              class="w-full py-3.5 px-6 rounded-xl bg-stampRed hover:bg-red-700 text-white font-mono text-sm sm:text-base font-extrabold tracking-wider uppercase shadow-xl shadow-red-900/25 transition-all active:scale-[0.98]"
+            >
+              ★ ĐÓNG DẤU XÁC NHẬN THAM GIA HỌP LỚP ★
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LỊCH TRÌNH DAO'S VILLA & DANH SÁCH 45 THÀNH VIÊN ==================== -->
+  <section id="schedule" class="py-16 sm:py-24 bg-blueprint border-t border-blueprintLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      
+      <!-- Lịch trình dự kiến -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <div class="font-mono text-xs text-cadCyan tracking-widest uppercase mb-2">
+            // MASTER PLAN • 19 - 20 / 12 / 2026
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Tiến Độ Thi Công: Dao's Villa, Ba Vì
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            2 ngày 1 đêm trọn vẹn giữa thiên nhiên Ba Vì để ôn lại kỷ niệm và tạo thêm những bản vẽ ký ức mới.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Ngày 1 -->
+          <div class="bg-blueprintLight/80 border border-blueprintLine rounded-2xl p-6 cad-corners">
+            <div class="flex items-center justify-between border-b border-blueprintLine pb-3 mb-4">
+              <div class="font-mono font-bold text-cadCyan text-sm">NGÀY 01 • THỨ BẢY 19/12/2026</div>
+              <span class="px-2.5 py-0.5 rounded bg-blueprint text-xs font-mono text-cadBlue">CHECK-IN &amp; GALA</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-200">
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">08:00</span>
+                <span>Tập trung xuất phát từ Hà Nội hướng về Dao's Villa, Ba Vì.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">10:00</span>
+                <span>Check-in, chụp ảnh tập thể "Bản Vẽ 2026", nhận phòng &amp; trà chiều hàn huyên.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">12:00</span>
+                <span>Bữa trưa đặc sản Ba Vì, nâng ly khai tiệc hội ngộ 46KD5.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">15:00</span>
+                <span>Teambuilding bể bơi, thể thao nhẹ &amp; góc triển lãm ảnh kỷ niệm Xưa - Nay.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">18:30</span>
+                <span><strong>Gala Dinner &amp; BBQ ngoài trời:</strong> Lửa trại, văn nghệ "cây nhà lá vườn", tâm sự xuyên đêm như thời chạy đồ án.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ngày 2 -->
+          <div class="bg-blueprintLight/80 border border-blueprintLine rounded-2xl p-6 cad-corners">
+            <div class="flex items-center justify-between border-b border-blueprintLine pb-3 mb-4">
+              <div class="font-mono font-bold text-cadCyan text-sm">NGÀY 02 • CHỦ NHẬT 20/12/2026</div>
+              <span class="px-2.5 py-0.5 rounded bg-blueprint text-xs font-mono text-cadBlue">CAFE &amp; HẸN GẶP LẠI</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-200">
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">07:30</span>
+                <span>Ăn sáng nhẹ, thưởng thức cà phê sáng giữa không khí se lạnh cuối năm của Ba Vì.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">09:30</span>
+                <span>Dạo chơi tự do, chụp ảnh kỷ niệm gia đình &amp; từng nhóm bạn thân.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">11:30</span>
+                <span>Bữa trưa tổng kết, trao giải các tiết mục ấn tượng &amp; chốt quỹ lớp.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cadCyan font-bold shrink-0">14:00</span>
+                <span>Check-out, chia tay lên xe trở về Hà Nội – Hẹn mùa hội ngộ tiếp theo!</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng danh bạ 45 thành viên -->
+      <div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="font-mono text-xs text-cadCyan tracking-widest uppercase mb-1">
+              // CLASS ROSTER • 45 ARCHITECTS
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+              Bảng Thống Kê Điểm Danh 46KD5
+            </h3>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-filter="all" class="roster-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-cadCyan text-blueprint transition-all">
+                Tất cả (45)
+              </button>
+              <button type="button" data-filter="registered" class="roster-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-blueprintLight text-slate-300 border border-blueprintLine hover:border-cadCyan transition-all">
+                Đã duyệt (<span id="filterRegCount">1</span>)
+              </button>
+              <button type="button" data-filter="unregistered" class="roster-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-blueprintLight text-slate-300 border border-blueprintLine hover:border-cadCyan transition-all">
+                Chưa nộp (<span id="filterUnregCount">44</span>)
+              </button>
+            </div>
+
+            <input 
+              type="text" 
+              id="rosterSearchInput" 
+              placeholder="Tìm tên hoặc tỉnh thành..." 
+              class="px-3.5 py-1.5 rounded-lg bg-blueprintLight border border-blueprintLine text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cadCyan font-mono"
+            />
+          </div>
+        </div>
+
+        <div class="bg-blueprintLight/70 border border-blueprintLine rounded-2xl overflow-hidden shadow-xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blueprint border-b border-blueprintLine font-mono text-[11px] uppercase text-cadBlue">
+                  <th class="py-3.5 px-4">STT</th>
+                  <th class="py-3.5 px-4">Họ và Tên</th>
+                  <th class="py-3.5 px-4 hidden sm:table-cell">Nơi ở</th>
+                  <th class="py-3.5 px-4 hidden md:table-cell">Điện thoại</th>
+                  <th class="py-3.5 px-4">Trạng thái</th>
+                  <th class="py-3.5 px-4 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTableBody" class="divide-y divide-blueprintLine/60 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal Hướng Dẫn & Cấu Hình Google Sheets (Dành cho Ban Tổ Chức) -->
+  <div id="sheetConfigModal" class="fixed inset-0 z-[125] hidden items-center justify-center bg-blueprint/85 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-blueprintLight border-2 border-cadCyan/60 rounded-2xl p-5 sm:p-6 shadow-2xl text-slate-200">
+      <button type="button" id="closeSheetConfigModal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-blueprint hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-mono text-sm">
+        ✕
+      </button>
+
+      <div class="font-mono text-xs text-cadCyan uppercase tracking-widest mb-1">// GOOGLE SHEETS CLOUD SYNC</div>
+      <h3 class="font-serif text-2xl font-bold text-white mb-3">Kết Nối Google Sheets (Lưu Online Cho Cả Lớp)</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mb-4">
+        Làm theo 3 bước dưới đây (mất khoảng 1 phút) để mọi người đăng ký từ điện thoại đều tự động lưu vào 1 file Google Sheets chung và bừng sáng màu thật trên máy của cả lớp:
+      </p>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-blueprint border border-blueprintLine">
+          <div class="font-mono font-bold text-cadCyan mb-1">Bước 1: Tạo Google Sheets &amp; Dán mã Apps Script</div>
+          <p class="text-slate-300 mb-2">
+            Tạo 1 file Google Sheets mới → Trên menu chọn <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong> → Xóa mã mặc định và dán đoạn mã dưới đây vào, sau đó bấm <strong>Lưu (Ctrl+S)</strong>:
+          </p>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-[11px] text-slate-400">Mã Google Apps Script (Code.gs)</span>
+            <button type="button" id="copyAppsScriptBtn" class="px-2.5 py-1 rounded bg-cadCyan hover:bg-teal-300 text-blueprint font-mono text-[11px] font-bold transition-colors">
+              COPY MÃ SCRIPT
+            </button>
+          </div>
+          <pre id="appsScriptCodeBlock" class="p-3 rounded-lg bg-[#06101f] border border-blueprintLine font-mono text-[11px] text-cadBlue overflow-x-auto leading-relaxed">function doGet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  const data = [];
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (!rows[i][0]) continue;
+    data.push({
+      id: Number(rows[i][0]),
+      name: rows[i][1] || '',
+      phone: String(rows[i][2] || ''),
+      location: rows[i][3] || '',
+      guests: Number(rows[i][4] || 0),
+      message: rows[i][5] || '',
+      avatar: rows[i][6] || '',
+      registered: true,
+      x: rows[i][8] !== '' &amp;&amp; rows[i][8] !== undefined ? Number(rows[i][8]) : null,
+      y: rows[i][9] !== '' &amp;&amp; rows[i][9] !== undefined ? Number(rows[i][9]) : null
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', data }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['ID', 'Họ và Tên', 'SĐT', 'Nơi ở', 'Người đi cùng', 'Lời nhắn', 'Ảnh (Base64)', 'Thời gian', 'Tọa độ X', 'Tọa độ Y']);
+  }
+  const p = JSON.parse(e.postData.contents);
+  const rows = sheet.getDataRange().getValues();
+  let rowIndex = -1;
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (Number(rows[i][0]) === Number(p.id)) { rowIndex = i + 1; break; }
+  }
+  const values = [p.id, p.name, "'" + (p.phone || ''), p.location || '', p.guests || 0, p.message || '', p.avatar || '', new Date().toLocaleString('vi-VN'), p.x !== undefined ? p.x : '', p.y !== undefined ? p.y : ''];
+  if (rowIndex &gt; 0) sheet.getRange(rowIndex, 1, 1, values.length).setValues([values]);
+  else sheet.appendRow(values);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-blueprint border border-blueprintLine">
+          <div class="font-mono font-bold text-cadCyan mb-1">Bước 2: Xuất bản Web App</div>
+          <p class="text-slate-300">
+            Bấm nút <strong>Triển khai (Deploy) → Tùy chọn triển khai mới (New deployment)</strong> → Chọn loại <strong>Ứng dụng web (Web app)</strong> → Mục <em>Người có quyền truy cập</em> chọn <strong>Bất kỳ ai (Anyone)</strong> → Bấm <strong>Triển khai</strong> và copy đường link <code>https://script.google.com/macros/s/.../exec</code>.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-blueprint border border-blueprintLine">
+          <div class="font-mono font-bold text-cadCyan mb-1.5">Bước 3: Dán link Web App vào đây (hoặc dán thẳng vào biến GOOGLE_SHEET_API_URL trong index.html trước khi xuất bản)</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input 
+              type="url" 
+              id="sheetUrlInput" 
+              placeholder="https://script.google.com/macros/s/.../exec" 
+              class="flex-1 px-3 py-2 rounded-lg bg-blueprintLight border border-blueprintLine text-xs text-white font-mono focus:outline-none focus:border-cadCyan"
+            />
+            <button type="button" id="saveSheetUrlBtn" class="px-4 py-2 rounded-lg bg-cadCyan hover:bg-teal-300 text-blueprint font-mono text-xs font-bold whitespace-nowrap transition-colors">
+              LƯU &amp; ĐỒNG BỘ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#06101f] border-t border-blueprintLine py-8 text-center font-mono text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-cadCyan font-bold mb-1">46KD5 – KHOA KIẾN TRÚC – ĐẠI HỌC XÂY DỰNG</div>
+      <div>Họp lớp 19 &amp; 20/12/2026 • Dao's Villa, Ba Vì, Hà Nội • Thiết kế theo phong cách Bản Vẽ Ký Ức</div>
+      <div class="mt-3">
+        <button type="button" id="openSheetConfigBtn" class="px-3 py-1.5 rounded-lg bg-blueprintLight border border-blueprintLine hover:border-cadCyan text-slate-300 hover:text-cadCyan text-[11px] transition-colors">
+          ⚙ Cấu hình Google Sheets (Dành cho BTC)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ==================== CẤU HÌNH GOOGLE SHEETS ONLINE ====================
+    // Link Web App Google Apps Script đã được kết nối sẵn cho lớp 46KD5:
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyNVh_5toYMEIV3ODAjA49eYXjrXXj6jV3fChsFt8rzsU1hlP0MvjtRouimTwyybcKkww/exec';
+    const SHEET_URL_STORAGE_KEY = '46kd5_sheet_api_url_v1';
+
+    function getActiveSheetUrl() {
+      if (GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().startsWith('https://')) {
+        return GOOGLE_SHEET_API_URL.trim();
+      }
+      try {
+        const savedUrl = localStorage.getItem(SHEET_URL_STORAGE_KEY);
+        if (savedUrl && savedUrl.trim().startsWith('https://')) {
+          return savedUrl.trim();
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    // 1. DỮ LIỆU ĐẦY ĐỦ 45 THÀNH VIÊN LỚP 46KD5 (Kèm tọa độ % phân bố đều trên ảnh tập thể cũ)
+    const INITIAL_MEMBERS = [
+      { id: 1,  name: 'NGÔ NGỌC THỰC',        phone: '0983561879',     location: 'THANH HÓA',  registered: false, guests: 0, message: '', avatar: '', x: 13.5, y: 43.0 },
+      { id: 2,  name: 'MAI XUÂN TÙNG',        phone: '0912686313',     location: 'THANH HÓA',  registered: false, guests: 0, message: '', avatar: '', x: 17.2, y: 38.5 },
+      { id: 3,  name: 'HOÀNG THỌ THÁI HÒA',   phone: '0989845111',     location: 'TP.HCM',     registered: true,  guests: 0, message: 'Bay từ TP.HCM ra hội ngộ cùng anh em 46KD5 tại Dao\'s Villa Ba Vì nhé!', avatar: '', x: 24.8, y: 38.0 },
+      { id: 4,  name: 'PHAN QUỐC HƯNG',       phone: '0983390282',     location: 'TP.HCM',     registered: false, guests: 0, message: '', avatar: '', x: 28.8, y: 40.5 },
+      { id: 5,  name: 'TÔ TUẤN PHONG',        phone: '0983820323',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 34.8, y: 36.5 },
+      { id: 6,  name: 'HOÀNG HẢI YẾN',        phone: '0942595983',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 18.5, y: 43.8 },
+      { id: 7,  name: 'NGUYỄN DUY HƯNG',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 40.0, y: 36.2 },
+      { id: 8,  name: 'ĐOÀN PHONG LAN',       phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 37.5, y: 39.2 },
+      { id: 9,  name: 'NGUYỄN NAM SƠN',       phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 43.5, y: 33.5 },
+      { id: 10, name: 'TRỊNH THU HƯƠNG',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 31.8, y: 43.2 },
+      { id: 11, name: 'LÊ CAO CƯỜNG',         phone: '0906751686',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 51.3, y: 28.5 },
+      { id: 12, name: 'NÔNG THỊ THU HƯỜNG',   phone: '0936740898',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 13.8, y: 52.0 },
+      { id: 13, name: 'ĐỖ THU HƯƠNG',         phone: '0983141283',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 29.3, y: 50.2 },
+      { id: 14, name: 'NGUYỄN HUY QUANG',     phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 45.4, y: 38.5 },
+      { id: 15, name: 'NGUYỄN THU LAN',       phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 33.5, y: 49.8 },
+      { id: 16, name: 'NGUYỄN HỮU PHONG',     phone: '0983830419',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 48.8, y: 40.0 },
+      { id: 17, name: 'NGUYỄN VIỆT PHƯƠNG',   phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 52.5, y: 40.2 },
+      { id: 18, name: 'HÀ MẠNH HÙNG',         phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 59.2, y: 34.0 },
+      { id: 19, name: 'NGUYỄN HOÀI NAM',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 57.5, y: 39.8 },
+      { id: 20, name: 'NGUYỄN TRẦN HIẾU',     phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 66.8, y: 34.8 },
+      { id: 21, name: 'PHẠM ANH LINH',        phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 60.8, y: 42.5 },
+      { id: 22, name: 'TRẦN HỒNG DƯƠNG',      phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 64.0, y: 43.2 },
+      { id: 23, name: 'NGUYỄN HỒNG LONG',     phone: '0988388380',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 67.8, y: 42.5 },
+      { id: 24, name: 'TRẦN QUỐC THÀNH',      phone: '0989193083',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 71.5, y: 41.5 },
+      { id: 25, name: 'TRẦN LÊ NGỌC',         phone: '',               location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 75.2, y: 44.5 },
+      { id: 26, name: 'TRẦN KHÁNH DUY',       phone: '0934.567.396',   location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 78.8, y: 41.0 },
+      { id: 27, name: 'CAO VĂN VIỆT',         phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 83.2, y: 43.0 },
+      { id: 28, name: 'BÙI VĂN HÀ',           phone: '',               location: 'HẢI PHÒNG',  registered: false, guests: 0, message: '', avatar: '', x: 89.8, y: 41.2 },
+      { id: 29, name: 'NGUYỄN HOÀNG HƯNG',    phone: '',               location: 'HẢI PHÒNG',  registered: false, guests: 0, message: '', avatar: '', x: 94.8, y: 43.5 },
+      { id: 30, name: 'NGUYỄN THỊ THU HÀ',    phone: '0912282993',     location: 'HẢI DƯƠNG',  registered: false, guests: 0, message: '', avatar: '', x: 37.4, y: 47.2 },
+      { id: 31, name: 'NGUYỄN THỊ THANH HẰNG',phone: '0916238688',     location: 'HẢI DƯƠNG',  registered: false, guests: 0, message: '', avatar: '', x: 20.5, y: 65.5 },
+      { id: 32, name: 'ĐOÀN QUANG TÚ',        phone: '0969505444',     location: 'NINH BÌNH',  registered: false, guests: 0, message: '', avatar: '', x: 42.0, y: 42.8 },
+      { id: 33, name: 'HÒA QUANG TÙNG',       phone: '0982181283',     location: 'THÁI BÌNH',  registered: false, guests: 0, message: '', avatar: '', x: 17.2, y: 52.8 },
+      { id: 34, name: 'PHẠM VĨNH THẮNG',      phone: '0912729207',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 13.8, y: 67.5 },
+      { id: 35, name: 'NGUYỄN QUANG VINH',    phone: '0917727886',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 31.8, y: 66.8 },
+      { id: 36, name: 'NGUYỄN XUÂN HÀO',      phone: '0987588811',     location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 36.2, y: 60.5 },
+      { id: 37, name: 'NGUYỄN THÀNH LUYỆN',   phone: '0989860681',     location: 'BẮC GIANG',  registered: false, guests: 0, message: '', avatar: '', x: 43.5, y: 64.2 },
+      { id: 38, name: 'NGUYỄN HOÀNG HIỆP',    phone: '0977.90.90.72',  location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 48.5, y: 49.5 },
+      { id: 39, name: 'CAO TIẾN TRÌNH',       phone: '',               location: 'NGHỆ AN',    registered: false, guests: 0, message: '', avatar: '', x: 53.5, y: 54.5 },
+      { id: 40, name: 'LÊ TUẤN ANH',          phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 64.8, y: 57.5 },
+      { id: 41, name: 'TẠ NGỌC SƠN',          phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 69.8, y: 53.5 },
+      { id: 42, name: 'NGHIÊM TUẤN TRƯỜNG',   phone: '',               location: '',           registered: false, guests: 0, message: '', avatar: '', x: 68.8, y: 63.0 },
+      { id: 43, name: 'TRẦN VĂN PHÚ',         phone: '0982207266',     location: 'HÀ NỘI',     registered: false, guests: 0, message: '', avatar: '', x: 73.5, y: 61.5 },
+      { id: 44, name: 'NGÔ NGỌC DŨNG',        phone: '0976567345',     location: 'LÀO CAI',    registered: false, guests: 0, message: '', avatar: '', x: 79.0, y: 53.5 },
+      { id: 45, name: 'LÊ ĐẠI THÀNH CHUNG',   phone: '0904562398',     location: '',           registered: false, guests: 0, message: '', avatar: '', x: 60.2, y: 75.0 }
+    ];
+
+    // Quản lý đường dẫn 4 ảnh đính kèm để đồng bộ toàn trang & hỗ trợ đổi ảnh offline
+    const PHOTO_SOURCES = {
+      groupOld: '1796570486104_6310944066871847589_g3356198135444739234_5db4f203934ea9d1895386903045af31.jpg',
+      groupNew: '1794672159079_1985299604417888188_g3356198135444739234_f32c7e9c168a6835b12efa9913380f10.jpg',
+      girlsOld: '1796570445484_6310944066871847589_g3356198135444739234_6dd295a988617e7268d192f722b859e4.jpg',
+      poolNew:  '1795494072968_7738956724792009815_g3356198135444739234_748f59245e78131ee6702b771108752c.jpg'
+    };
+
+    const PHOTO_CAPTIONS = {
+      groupOld: 'KT-01 • Tập Thể 46KD5 Thời Sinh Viên (Hội trường ĐH Xây Dựng)',
+      groupNew: 'KT-02 • Hội Ngộ Tập Thể 46KD5 Hiện Tại (Khu nghỉ dưỡng mái nhọn)',
+      girlsOld: 'KT-03 • Những Bóng Hồng 46KD5 Ngày Xưa (Kỷ niệm thảm đỏ)',
+      poolNew:  'KT-04 • Khoảnh Khắc Bên Bể Bơi Phao Hồng Hạc'
+    };
+
+    const STORAGE_KEY = '46kd5_reunion_members_v1';
+    let members = [];
+    let isFullColorPreview = false;
+    let currentBlueprintMode = 'groupOld';
+    let lastRegisteredId = null;
+    let currentRosterFilter = 'all';
+    let uploadedAvatarDataUrl = '';
+
+    // Tải dữ liệu từ localStorage (nếu có) và gộp với danh sách gốc 45 thành viên
+    function loadMembers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          members = INITIAL_MEMBERS.map(initM => {
+            const found = saved.find(s => s.id === initM.id);
+            return found ? { ...initM, ...found } : { ...initM };
+          });
+          return;
+        }
+      } catch (e) {
+        console.warn('Không đọc được localStorage:', e);
+      }
+      members = INITIAL_MEMBERS.map(m => ({ ...m }));
+    }
+
+    function saveMembers() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+      } catch (e) {
+        console.warn('Không thể lưu localStorage (có thể do ảnh quá lớn):', e);
+      }
+    }
+
+    // ==================== ĐỒNG BỘ DỮ LIỆU ONLINE VỚI GOOGLE SHEETS ====================
+    function setCloudSyncUI(state, text) {
+      const dot = document.getElementById('cloudSyncDot');
+      const label = document.getElementById('cloudSyncText');
+      const btn = document.getElementById('manualSyncBtn');
+      if (!dot || !label) return;
+
+      label.textContent = text;
+      if (state === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-cadCyan shadow-[0_0_6px_#64ffda]';
+        btn.classList.remove('hidden');
+      } else if (state === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        btn.classList.remove('hidden');
+      } else if (state === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-stampRed';
+        btn.classList.remove('hidden');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        btn.classList.add('hidden');
+      }
+    }
+
+    // Tải danh sách đã đăng ký từ Google Sheets và gộp vào bản vẽ
+    async function syncFromGoogleSheet(showNotify = false) {
+      const apiUrl = getActiveSheetUrl();
+      if (!apiUrl) {
+        setCloudSyncUI('local', 'Chế độ lưu cục bộ (Bấm "Cấu hình Google Sheets" ở cuối trang để bật Online)');
+        return;
+      }
+
+      setCloudSyncUI('syncing', 'Đang đồng bộ danh sách lớp từ Google Sheets...');
+      try {
+        const res = await fetch(`${apiUrl}?t=${Date.now()}`, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+
+        if (json && Array.isArray(json.data)) {
+          json.data.forEach(remote => {
+            const localMember = members.find(m => m.id === Number(remote.id));
+            if (localMember) {
+              localMember.registered = true;
+              if (remote.phone) localMember.phone = remote.phone;
+              if (remote.location) localMember.location = remote.location;
+              if (typeof remote.guests === 'number') localMember.guests = remote.guests;
+              if (remote.message) localMember.message = remote.message;
+              if (remote.avatar) localMember.avatar = remote.avatar;
+              if (typeof remote.x === 'number' && !Number.isNaN(remote.x)) localMember.x = remote.x;
+              if (typeof remote.y === 'number' && !Number.isNaN(remote.y)) localMember.y = remote.y;
+            }
+          });
+          saveMembers();
+          populateMemberSelect('');
+          renderInteractivePhoto();
+          renderRosterTable();
+
+          const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          setCloudSyncUI('online', `Đã đồng bộ Google Sheets lúc ${nowStr}`);
+          if (showNotify) {
+            showToast('Đã cập nhật danh sách đăng ký mới nhất từ Google Sheets!');
+          }
+        } else {
+          throw new Error('Dữ liệu trả về không đúng định dạng');
+        }
+      } catch (err) {
+        console.warn('Lỗi đồng bộ Google Sheets:', err);
+        setCloudSyncUI('error', 'Không kết nối được Google Sheets (Đang dùng dữ liệu gần nhất)');
+        if (showNotify) {
+          showToast('Chưa đồng bộ được Google Sheets. Hãy kiểm tra lại quyền "Anyone" của Web App!', 'warn');
+        }
+      }
+    }
+
+    // Đẩy thông tin thành viên vừa đăng ký lên Google Sheets
+    async function pushMemberToGoogleSheet(member) {
+      const apiUrl = getActiveSheetUrl();
+      if (!apiUrl) return;
+
+      setCloudSyncUI('syncing', `Đang lưu đăng ký của ${member.name} lên Google Sheets...`);
+      try {
+        const payload = {
+          id: member.id,
+          name: member.name,
+          phone: member.phone,
+          location: member.location,
+          guests: member.guests,
+          message: member.message,
+          avatar: member.avatar || '',
+          x: member.x,
+          y: member.y
+        };
+        // Dùng text/plain để tránh lỗi CORS Preflight của Google Apps Script
+        await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        setCloudSyncUI('online', `Đã lưu online lên Google Sheets lúc ${nowStr}`);
+      } catch (err) {
+        console.warn('Lỗi gửi dữ liệu lên Google Sheets:', err);
+        setCloudSyncUI('error', 'Lỗi gửi lên Google Sheets (Đã lưu tạm trên máy bạn)');
+      }
+    }
+
+    // Nén ảnh đại diện xuống kích thước gọn nhẹ (< 35KB) để lưu vừa vặn trong 1 ô Google Sheets
+    function compressAvatarImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          callback(compressedDataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Cấu hình Modal hướng dẫn Google Sheets
+    function initSheetConfigModal() {
+      const modal = document.getElementById('sheetConfigModal');
+      const openBtn = document.getElementById('openSheetConfigBtn');
+      const closeBtn = document.getElementById('closeSheetConfigModal');
+      const urlInput = document.getElementById('sheetUrlInput');
+      const saveBtn = document.getElementById('saveSheetUrlBtn');
+      const copyBtn = document.getElementById('copyAppsScriptBtn');
+      const manualSyncBtn = document.getElementById('manualSyncBtn');
+
+      function openModal() {
+        urlInput.value = getActiveSheetUrl();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      manualSyncBtn.addEventListener('click', () => syncFromGoogleSheet(true));
+
+      copyBtn.addEventListener('click', () => {
+        const code = document.getElementById('appsScriptCodeBlock').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Đã copy mã Google Apps Script! Hãy dán vào <strong>Extensions → Apps Script</strong> trong Google Sheets nhé.');
+        } catch (err) {
+          showToast('Không thể tự động copy, bạn hãy bôi đen đoạn mã và bấm Ctrl+C nhé.', 'warn');
+        }
+        document.body.removeChild(ta);
+      });
+
+      saveBtn.addEventListener('click', () => {
+        const val = urlInput.value.trim();
+        if (val && !val.startsWith('https://script.google.com/')) {
+          showToast('Đường link cần bắt đầu bằng https://script.google.com/...', 'warn');
+          return;
+        }
+        try {
+          localStorage.setItem(SHEET_URL_STORAGE_KEY, val);
+        } catch (e) {}
+        closeModal();
+        syncFromGoogleSheet(true);
+      });
+    }
+
+    // ==================== TOAST NOTIFICATION ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-cadCyan' : 'border-amber-400';
+      const icon = type === 'success' ? '✓' : '⚡';
+      toast.className = `pointer-events-auto bg-blueprintLight/95 border-l-4 ${borderColor} text-white px-4 py-3 rounded-lg shadow-2xl font-sans text-xs sm:text-sm flex items-start gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span class="font-mono font-bold text-cadCyan">${icon}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // ==================== COPY ZALO SUMMON MESSAGE ====================
+    function copyZaloSummon(memberName) {
+      const text = `Ê ${memberName} ơi! Cả lớp 46KD5 đang réo tên trên Bản Vẽ Ký Ức kìa. Chưa nộp bài họp lớp 19-20/12/2026 tại Dao's Villa Ba Vì đâu nhé! Vào điểm danh ngay kẻo bị đánh trượt đồ án!`;
+      
+      // Dùng execCommand('copy') an toàn trong mọi môi trường iFrame
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Đã copy tin nhắn triệu hồi <strong>${memberName}</strong>! Dán ngay vào Zalo nhóm lớp nhé.`);
+      } catch (err) {
+        showToast(`Không thể tự động copy. Hãy nhắn réo tên ${memberName} trên Zalo nhé!`, 'warn');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== 1. HERO SCROLL MORPH & COUNTDOWN ====================
+    function initHeroEffects() {
+      const tracingOverlay = document.getElementById('tracingOverlay');
+      const heroBgPhoto = document.getElementById('heroBgPhoto');
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const maxScroll = 420;
+        const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+        // Khi cuộn xuống: lớp giấy can mờ dần, ảnh tập thể cũ hiện rõ dần
+        tracingOverlay.style.opacity = (1 - progress * 0.85).toFixed(2);
+        heroBgPhoto.style.opacity = (0.42 + progress * 0.45).toFixed(2);
+      }, { passive: true });
+
+      // Đồng hồ đếm ngược tới 08:00 ngày 19/12/2026
+      const targetTime = new Date('2026-12-19T08:00:00+07:00').getTime();
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTime - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    // ==================== 2. ẢNH TẬP THỂ TƯƠNG TÁC 2 LAYER ====================
+    function renderInteractivePhoto() {
+      const maskGroup = document.getElementById('maskShapesGroup');
+      const hotspotsLayer = document.getElementById('hotspotsLayer');
+      const stage = document.getElementById('interactivePhotoStage');
+      const coordsDisplay = document.getElementById('cadCoordsDisplay');
+      maskGroup.innerHTML = '';
+      hotspotsLayer.innerHTML = '';
+
+      // Nếu đang ở chế độ xem thử toàn màu -> mở toàn bộ mặt nạ SVG
+      if (isFullColorPreview) {
+        const fullRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        fullRect.setAttribute('x', '0');
+        fullRect.setAttribute('y', '0');
+        fullRect.setAttribute('width', '1000');
+        fullRect.setAttribute('height', '562.5');
+        fullRect.setAttribute('fill', 'white');
+        maskGroup.appendChild(fullRect);
+      }
+
+      members.forEach(member => {
+        let ellipseEl = null;
+
+        // Vẽ vùng sáng trên SVG Mask cho người đã đăng ký
+        if (member.registered && !isFullColorPreview) {
+          const cx = (member.x / 100) * 1000;
+          const cy = (member.y / 100) * 562.5;
+          ellipseEl = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+          ellipseEl.setAttribute('data-member-id', member.id);
+          ellipseEl.setAttribute('cx', cx);
+          ellipseEl.setAttribute('cy', cy);
+          ellipseEl.setAttribute('rx', '46');
+          ellipseEl.setAttribute('ry', '54');
+          ellipseEl.setAttribute('fill', 'white');
+          maskGroup.appendChild(ellipseEl);
+        }
+
+        // Tạo nút Hotspot chuẩn CAD có thể giữ chuột / chạm tay để kéo về đúng khuôn mặt
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = `${member.x}%`;
+        btn.style.top = `${member.y}%`;
+        btn.setAttribute('aria-label', member.name);
+
+        const isJustRegistered = lastRegisteredId === member.id;
+        btn.className = `group absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-transform duration-150 focus:outline-none touch-none cursor-grab active:cursor-grabbing ${
+          isJustRegistered ? 'hotspot-just-registered z-40 scale-125' : 'hover:scale-125 hover:z-40'
+        }`;
+
+        const dotClass = member.registered
+          ? 'w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-cadCyan border-2 border-white shadow-[0_0_10px_#64ffda]'
+          : 'w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-blueprintLight/90 border border-cadBlue/90 group-hover:bg-amber-400 group-hover:border-white';
+
+        // Tooltip nổi khi di chuột vào hotspot
+        btn.innerHTML = `
+          <span class="${dotClass} transition-all pointer-events-none"></span>
+          <div class="hotspot-tooltip pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-blueprint/95 border border-cadCyan/70 text-left px-3 py-2 rounded-lg shadow-2xl z-50 cad-corners">
+            <div class="hotspot-coord font-mono text-[10px] text-cadBlue">X:${member.x.toFixed(1)} Y:${member.y.toFixed(1)} • #${String(member.id).padStart(2, '0')}</div>
+            <div class="font-sans text-xs font-bold text-white">${member.name}</div>
+            <div class="font-mono text-[10px] mt-0.5 ${member.registered ? 'text-cadCyan' : 'text-amber-300'}">
+              ${member.registered ? '★ ĐÃ DUYỆT • Kéo để chỉnh vị trí mặt' : 'Chưa nộp bài • Bấm triệu hồi / Kéo đặt vị trí'}
+            </div>
+          </div>
+        `;
+
+        // Xử lý kéo-thả (Pointer Events hỗ trợ mượt cả chuột và cảm ứng điện thoại)
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.stopPropagation();
+          e.preventDefault();
+
+          const startClientX = e.clientX;
+          const startClientY = e.clientY;
+          let hasDragged = false;
+          const tooltip = btn.querySelector('.hotspot-tooltip');
+          const coordText = btn.querySelector('.hotspot-coord');
+
+          btn.setPointerCapture(e.pointerId);
+
+          const onPointerMove = (moveEvent) => {
+            const dx = moveEvent.clientX - startClientX;
+            const dy = moveEvent.clientY - startClientY;
+
+            // Chỉ chuyển sang chế độ kéo khi di chuyển quá 5px (tránh nhầm với bấm xem thông tin)
+            if (!hasDragged && Math.hypot(dx, dy) > 5) {
+              hasDragged = true;
+              btn.classList.add('z-50', 'scale-125', 'ring-2', 'ring-cadCyan', 'ring-offset-2', 'ring-offset-blueprint');
+              if (tooltip) tooltip.classList.add('hidden');
+            }
+
+            if (hasDragged) {
+              const rect = stage.getBoundingClientRect();
+              const pctX = Math.max(2, Math.min(98, ((moveEvent.clientX - rect.left) / rect.width) * 100));
+              const pctY = Math.max(2, Math.min(98, ((moveEvent.clientY - rect.top) / rect.height) * 100));
+
+              member.x = Math.round(pctX * 10) / 10;
+              member.y = Math.round(pctY * 10) / 10;
+
+              // Di chuyển chấm tròn theo con trỏ
+              btn.style.left = `${member.x}%`;
+              btn.style.top = `${member.y}%`;
+
+              // Di chuyển đồng bộ ô sáng màu thật trên mặt nạ SVG
+              if (ellipseEl) {
+                ellipseEl.setAttribute('cx', (member.x / 100) * 1000);
+                ellipseEl.setAttribute('cy', (member.y / 100) * 562.5);
+              }
+
+              // Cập nhật thanh tọa độ CAD trực tiếp
+              if (coordsDisplay) {
+                coordsDisplay.textContent = `ĐANG KÉO: ${member.name} | X: ${member.x.toFixed(1)} | Y: ${member.y.toFixed(1)}`;
+              }
+              if (coordText) {
+                coordText.textContent = `X:${member.x.toFixed(1)} Y:${member.y.toFixed(1)} • #${String(member.id).padStart(2, '0')}`;
+              }
+            }
+          };
+
+          const finishDrag = (endEvent) => {
+            btn.removeEventListener('pointermove', onPointerMove);
+            btn.removeEventListener('pointerup', finishDrag);
+            btn.removeEventListener('pointercancel', finishDrag);
+            try { btn.releasePointerCapture(endEvent.pointerId); } catch (err) {}
+
+            btn.classList.remove('z-50', 'scale-125', 'ring-2', 'ring-cadCyan', 'ring-offset-2', 'ring-offset-blueprint');
+            if (tooltip) tooltip.classList.remove('hidden');
+
+            if (hasDragged) {
+              saveMembers();
+              if (member.registered) {
+                pushMemberToGoogleSheet(member);
+              }
+              showToast(`Đã đặt vị trí khuôn mặt của <strong>${member.name}</strong> tại X:${member.x.toFixed(1)}, Y:${member.y.toFixed(1)}!`);
+            } else {
+              openMemberModal(member.id);
+            }
+          };
+
+          btn.addEventListener('pointermove', onPointerMove);
+          btn.addEventListener('pointerup', finishDrag);
+          btn.addEventListener('pointercancel', finishDrag);
+        });
+
+        hotspotsLayer.appendChild(btn);
+      });
+
+      updateStatsUI();
+    }
+
+    // ==================== LIGHTBOX & ĐỔI ẢNH TỪ MÁY (OFFLINE) ====================
+    function openLightbox(slotKey) {
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = PHOTO_SOURCES[slotKey];
+      document.getElementById('lightboxCaption').textContent = PHOTO_CAPTIONS[slotKey];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    });
+
+    function handleReplaceSlotPhoto(event, slotKey) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      PHOTO_SOURCES[slotKey] = objectUrl;
+
+      // Đồng bộ ảnh mới lên tất cả các vị trí (Hero, Slider, Gallery)
+      document.querySelectorAll(`[data-photo-slot="${slotKey}"]`).forEach(img => {
+        img.src = objectUrl;
+      });
+
+      // Đồng bộ lên khung ảnh tập thể 2 Layer nếu đang hiển thị đúng tab đó
+      if (currentBlueprintMode === slotKey) {
+        document.getElementById('blueprintBaseImg').src = objectUrl;
+        document.getElementById('fullColorLayerImg').setAttribute('href', objectUrl);
+      }
+
+      showToast(`Đã cập nhật ảnh mới cho <strong>${PHOTO_CAPTIONS[slotKey].split('•')[0].trim()}</strong> trên toàn trang!`);
+    }
+
+    document.getElementById('openLocalPhotoManagerBtn').addEventListener('click', () => {
+      showToast('Hãy bấm nút <strong>"Đổi ảnh"</strong> ở góc dưới bên phải từng khung KT-01 đến KT-04 để chọn ảnh trực tiếp từ máy tính của bạn!');
+    });
+
+    // Cập nhật số lượng & thanh tiến độ
+    function updateStatsUI() {
+      const total = members.length;
+      const regCount = members.filter(m => m.registered).length;
+      const unregCount = total - regCount;
+      const percent = Math.round((regCount / total) * 100);
+
+      document.getElementById('heroRegCount').textContent = regCount;
+      document.getElementById('heroRegPercent').textContent = percent;
+      document.getElementById('heroProgressBar').style.width = `${Math.max(percent, 2.2)}%`;
+      document.getElementById('filterRegCount').textContent = regCount;
+      document.getElementById('filterUnregCount').textContent = unregCount;
+    }
+
+    // Chuyển chế độ xem Toàn màu / Blueprint & Tab Bản vẽ Xưa / Nay
+    function initViewModeToggle() {
+      const btn = document.getElementById('toggleViewModeBtn');
+      const text = document.getElementById('viewModeText');
+      const dot = document.getElementById('viewModeDot');
+
+      btn.addEventListener('click', () => {
+        isFullColorPreview = !isFullColorPreview;
+        if (isFullColorPreview) {
+          text.textContent = 'CHẾ ĐỘ BẢN VẼ BLUEPRINT';
+          dot.classList.replace('bg-cadBlue', 'bg-cadCyan');
+        } else {
+          text.textContent = 'XEM THỬ TOÀN MÀU';
+          dot.classList.replace('bg-cadCyan', 'bg-cadBlue');
+        }
+        renderInteractivePhoto();
+      });
+
+      const tabOld = document.getElementById('tabPhotoOld');
+      const tabNew = document.getElementById('tabPhotoNew');
+      const baseImg = document.getElementById('blueprintBaseImg');
+      const colorImg = document.getElementById('fullColorLayerImg');
+      const viewportLabel = document.getElementById('viewportFileName');
+
+      function switchBlueprintTab(mode) {
+        currentBlueprintMode = mode;
+        const src = PHOTO_SOURCES[mode];
+        baseImg.src = src;
+        colorImg.setAttribute('href', src);
+
+        if (mode === 'groupOld') {
+          tabOld.className = 'px-3 py-1.5 rounded-md bg-cadCyan text-blueprint font-bold transition-all';
+          tabNew.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white font-bold transition-all';
+          viewportLabel.textContent = 'VIEWPORT: 46KD5_GROUP_OLD.DWG';
+        } else {
+          tabNew.className = 'px-3 py-1.5 rounded-md bg-cadCyan text-blueprint font-bold transition-all';
+          tabOld.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white font-bold transition-all';
+          viewportLabel.textContent = 'VIEWPORT: 46KD5_GROUP_NEW.DWG';
+        }
+      }
+
+      tabOld.addEventListener('click', () => switchBlueprintTab('groupOld'));
+      tabNew.addEventListener('click', () => switchBlueprintTab('groupNew'));
+    }
+
+    // Hiệu ứng Crosshair CAD chạy theo chuột trên ảnh tập thể
+    function initPhotoCrosshair() {
+      const stage = document.getElementById('interactivePhotoStage');
+      const chX = document.getElementById('crosshairX');
+      const chY = document.getElementById('crosshairY');
+      const coordsDisplay = document.getElementById('cadCoordsDisplay');
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+        const relY = Math.max(0, Math.min(e.clientY - rect.top, rect.height));
+
+        chX.style.top = `${relY}px`;
+        chY.style.left = `${relX}px`;
+        chX.classList.remove('hidden');
+        chY.classList.remove('hidden');
+
+        const pctX = ((relX / rect.width) * 100).toFixed(1);
+        const pctY = ((relY / rect.height) * 100).toFixed(1);
+        coordsDisplay.textContent = `X: ${pctX} | Y: ${pctY}`;
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        chX.classList.add('hidden');
+        chY.classList.add('hidden');
+      });
+    }
+
+    // Tìm kiếm nhanh tên bạn trên bản vẽ
+    function initPhotoSearch() {
+      const input = document.getElementById('photoSearchInput');
+      const resultsBox = document.getElementById('photoSearchResults');
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          resultsBox.classList.add('hidden');
+          return;
+        }
+        const matched = members.filter(m => m.name.toLowerCase().includes(q));
+        if (matched.length === 0) {
+          resultsBox.innerHTML = `<div class="p-3 text-xs font-mono text-slate-400">Không tìm thấy thành viên nào.</div>`;
+        } else {
+          resultsBox.innerHTML = matched.slice(0, 8).map(m => `
+            <button type="button" data-find-id="${m.id}" class="w-full text-left px-3 py-2 hover:bg-blueprint flex items-center justify-between text-xs border-b border-blueprintLine/50 last:border-0">
+              <span class="font-semibold text-white">${m.name}</span>
+              <span class="font-mono text-[10px] ${m.registered ? 'text-cadCyan' : 'text-amber-300'}">${m.registered ? 'ĐÃ DUYỆT' : 'CHƯA NỘP'}</span>
+            </button>
+          `).join('');
+        }
+        resultsBox.classList.remove('hidden');
+      });
+
+      resultsBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-find-id]');
+        if (!btn) return;
+        const id = Number(btn.dataset.findId);
+        resultsBox.classList.add('hidden');
+        input.value = '';
+        highlightAndOpenMember(id);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !resultsBox.contains(e.target)) {
+          resultsBox.classList.add('hidden');
+        }
+      });
+    }
+
+    function highlightAndOpenMember(id) {
+      lastRegisteredId = id;
+      renderInteractivePhoto();
+      document.getElementById('blueprint-photo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => openMemberModal(id), 450);
+    }
+
+    // ==================== MODAL CHI TIẾT THÀNH VIÊN ====================
+    function openMemberModal(id) {
+      const member = members.find(m => m.id === id);
+      if (!member) return;
+
+      const modal = document.getElementById('memberModal');
+      document.getElementById('modalCoordLabel').textContent = `COORD: X ${member.x.toFixed(1)} | Y ${member.y.toFixed(1)} • STT #${String(member.id).padStart(2, '0')}`;
+      document.getElementById('modalMemberName').textContent = member.name;
+      document.getElementById('modalMemberMeta').textContent = `${member.location || 'Chưa cập nhật nơi ở'} • ${member.phone || 'Chưa có SĐT'}`;
+
+      const regBox = document.getElementById('modalRegisteredContent');
+      const unregBox = document.getElementById('modalUnregisteredContent');
+
+      if (member.registered) {
+        regBox.classList.remove('hidden');
+        unregBox.classList.add('hidden');
+        document.getElementById('modalMemberMessage').textContent = member.message || 'Hẹn gặp cả lớp 46KD5 tại Dao\'s Villa Ba Vì nhé!';
+
+        const avatarBox = document.getElementById('modalAvatarBox');
+        const avatarImg = document.getElementById('modalAvatarImg');
+        if (member.avatar) {
+          avatarImg.src = member.avatar;
+          avatarBox.classList.remove('hidden');
+        } else {
+          avatarBox.classList.add('hidden');
+        }
+      } else {
+        regBox.classList.add('hidden');
+        unregBox.classList.remove('hidden');
+
+        const copyBtn = document.getElementById('modalCopyZaloBtn');
+        copyBtn.onclick = () => copyZaloSummon(member.name);
+
+        const quickRegBtn = document.getElementById('modalQuickRegisterBtn');
+        quickRegBtn.onclick = () => {
+          closeMemberModal();
+          selectMemberInForm(member.id);
+          document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+        };
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMemberModal() {
+      const modal = document.getElementById('memberModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('closeMemberModal').addEventListener('click', closeMemberModal);
+    document.getElementById('memberModal').addEventListener('click', (e) => {
+      if (e.target.id === 'memberModal') closeMemberModal();
+    });
+
+    // ==================== 3. SLIDER LẬT GIẤY CAN (BEFORE - AFTER) ====================
+    function initCompareSliders() {
+      const sliders = document.querySelectorAll('[data-compare-slider]');
+      sliders.forEach(slider => {
+        const beforeWrap = slider.querySelector('.compare-before-wrap');
+        const beforeImg = slider.querySelector('.compare-before-img');
+        const handle = slider.querySelector('.compare-handle');
+        let isDragging = false;
+
+        function syncImageWidth() {
+          beforeImg.style.width = `${slider.offsetWidth}px`;
+        }
+        syncImageWidth();
+        window.addEventListener('resize', syncImageWidth);
+
+        function updatePosition(clientX) {
+          const rect = slider.getBoundingClientRect();
+          let x = clientX - rect.left;
+          x = Math.max(0, Math.min(x, rect.width));
+          const pct = (x / rect.width) * 100;
+          beforeWrap.style.width = `${pct}%`;
+          handle.style.left = `${pct}%`;
+        }
+
+        // Mouse events
+        slider.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          updatePosition(e.clientX);
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          updatePosition(e.clientX);
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        // Touch events (Tối ưu cho điện thoại mở qua Zalo)
+        slider.addEventListener('touchstart', (e) => {
+          isDragging = true;
+          updatePosition(e.touches[0].clientX);
+        }, { passive: true });
+        slider.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          updatePosition(e.touches[0].clientX);
+        }, { passive: true });
+        slider.addEventListener('touchend', () => { isDragging = false; });
+      });
+    }
+
+    // ==================== 4. FORM ĐĂNG KÝ & HIỆU ỨNG ĐÓNG DẤU + PHÁO GIẤY ====================
+    function populateMemberSelect(filterText = '') {
+      const select = document.getElementById('memberSelect');
+      const currentVal = select.value;
+      const q = filterText.trim().toLowerCase();
+
+      select.innerHTML = '<option value="">-- Chọn họ và tên của bạn --</option>';
+      members
+        .filter(m => m.name.toLowerCase().includes(q))
+        .forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = `${String(m.id).padStart(2, '0')}. ${m.name} ${m.registered ? '(Đã nộp bài ✓)' : ''}`;
+          select.appendChild(opt);
+        });
+
+      if (currentVal) select.value = currentVal;
+    }
+
+    function selectMemberInForm(id) {
+      document.getElementById('memberFilterInput').value = '';
+      populateMemberSelect('');
+      const select = document.getElementById('memberSelect');
+      select.value = id;
+      select.dispatchEvent(new Event('change'));
+    }
+
+    function initRegistrationForm() {
+      populateMemberSelect();
+
+      const filterInput = document.getElementById('memberFilterInput');
+      const select = document.getElementById('memberSelect');
+      const phoneInput = document.getElementById('phoneInput');
+      const locationInput = document.getElementById('locationInput');
+      const messageInput = document.getElementById('messageInput');
+      const avatarFileInput = document.getElementById('avatarFileInput');
+      const avatarPreviewWrap = document.getElementById('avatarPreviewWrap');
+      const avatarPreviewImg = document.getElementById('avatarPreviewImg');
+
+      filterInput.addEventListener('input', () => {
+        populateMemberSelect(filterInput.value);
+      });
+
+      // Tự động điền SĐT, Nơi ở khi chọn tên
+      select.addEventListener('change', () => {
+        const id = Number(select.value);
+        const m = members.find(item => item.id === id);
+        if (m) {
+          phoneInput.value = m.phone || '';
+          locationInput.value = m.location || '';
+          messageInput.value = m.message || '';
+        }
+      });
+      // Đọc & nén ảnh hiện tại để lưu nhẹ vào Google Sheets
+      avatarFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+          uploadedAvatarDataUrl = '';
+          avatarPreviewWrap.classList.add('hidden');
+          return;
+        }
+        compressAvatarImage(file, (compressedUrl) => {
+          uploadedAvatarDataUrl = compressedUrl;
+          avatarPreviewImg.src = uploadedAvatarDataUrl;
+          avatarPreviewWrap.classList.remove('hidden');
+          avatarPreviewWrap.classList.add('flex');
+        });
+      });
+
+      // Xử lý Submit Form
+      document.getElementById('registrationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = Number(select.value);
+        if (!id) {
+          showToast('Vui lòng chọn tên của bạn trong danh sách lớp 46KD5!', 'warn');
+          return;
+        }
+
+        const member = members.find(m => m.id === id);
+        if (!member) return;
+
+        member.registered = true;
+        member.phone = phoneInput.value.trim();
+        member.location = locationInput.value.trim();
+        member.guests = Number(document.getElementById('guestsInput').value);
+        member.message = messageInput.value.trim() || 'Đã sẵn sàng quẩy hết mình cùng 46KD5 tại Dao\'s Villa Ba Vì!';
+        if (uploadedAvatarDataUrl) {
+          member.avatar = uploadedAvatarDataUrl;
+        }
+
+        lastRegisteredId = member.id;
+        saveMembers();
+        populateMemberSelect('');
+        renderInteractivePhoto();
+        renderRosterTable();
+
+        // Đẩy dữ liệu đăng ký lên Google Sheets cho cả lớp cùng thấy
+        pushMemberToGoogleSheet(member);
+
+        // Reset ảnh upload tạm
+        uploadedAvatarDataUrl = '';
+        avatarFileInput.value = '';
+        avatarPreviewWrap.classList.add('hidden');
+
+        // Kích hoạt hiệu ứng Đóng Dấu Đỏ + Rung Màn Hình + Pháo Giấy Kiến Trúc
+        triggerStampAndConfetti(member.name, member.id);
+      });
+    }
+
+    // Hiệu ứng Đóng Dấu Đỏ & Pháo Giấy Kiến Trúc (Thước T, Compa, Máy bay giấy, Bút chì)
+    function triggerStampAndConfetti(memberName, memberId) {
+      const overlay = document.getElementById('stampOverlay');
+      const stampBox = document.getElementById('stampBox');
+      document.getElementById('stampMemberName').textContent = memberName;
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      stampBox.classList.remove('animate-stamp');
+      void stampBox.offsetWidth; // Force reflow
+      stampBox.classList.add('animate-stamp');
+
+      // Rung nhẹ màn hình
+      document.body.classList.add('shake-screen');
+      setTimeout(() => document.body.classList.remove('shake-screen'), 400);
+
+      // Bắn pháo giấy Kiến trúc
+      launchArchitectureConfetti();
+
+      // Sau 2.2 giây tự ẩn con dấu & cuộn mượt lên ảnh tập thể nơi gương mặt bừng sáng
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        document.getElementById('blueprint-photo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Chúc mừng <strong>${memberName}</strong> đã nộp đồ án! Vị trí của bạn trên ảnh tập thể đã bừng sáng màu thật.`);
+      }, 2200);
+    }
+
+    // Canvas Pháo Giấy vẽ hình Thước T, Compa, Máy bay giấy, Bút chì
+    function launchArchitectureConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.classList.remove('hidden');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const shapes = ['tsquare', 'compass', 'plane', 'pencil'];
+      const colors = ['#64ffda', '#38bdf8', '#d92626', '#fbbf24', '#f8f6f0'];
+      const particles = [];
+
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.5,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          size: 12 + Math.random() * 10,
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < canvas.height + 40) active = true;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.strokeStyle = p.color;
+          ctx.fillStyle = p.color;
+          ctx.lineWidth = 2;
+
+          const s = p.size;
+          if (p.shape === 'tsquare') {
+            // Thước T
+            ctx.fillRect(-s / 2, -s / 2, s, s * 0.22);
+            ctx.fillRect(-s * 0.12, -s * 0.3, s * 0.24, s * 0.9);
+          } else if (p.shape === 'compass') {
+            // Compa
+            ctx.beginPath();
+            ctx.moveTo(0, -s / 2);
+            ctx.lineTo(-s * 0.4, s / 2);
+            ctx.moveTo(0, -s / 2);
+            ctx.lineTo(s * 0.4, s / 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, -s / 2, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'plane') {
+            // Máy bay giấy
+            ctx.beginPath();
+            ctx.moveTo(s * 0.6, 0);
+            ctx.lineTo(-s * 0.5, -s * 0.4);
+            ctx.lineTo(-s * 0.2, 0);
+            ctx.lineTo(-s * 0.5, s * 0.4);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            // Bút chì
+            ctx.fillRect(-s * 0.5, -s * 0.15, s * 0.8, s * 0.3);
+            ctx.beginPath();
+            ctx.moveTo(s * 0.3, -s * 0.15);
+            ctx.lineTo(s * 0.65, 0);
+            ctx.lineTo(s * 0.3, s * 0.15);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        frame++;
+        if (active && frame < 220) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.classList.add('hidden');
+        }
+      }
+      draw();
+    }
+
+    // ==================== 5. BẢNG DANH SÁCH 45 THÀNH VIÊN ====================
+    function renderRosterTable() {
+      const tbody = document.getElementById('rosterTableBody');
+      const query = document.getElementById('rosterSearchInput').value.trim().toLowerCase();
+
+      const filtered = members.filter(m => {
+        if (currentRosterFilter === 'registered' && !m.registered) return false;
+        if (currentRosterFilter === 'unregistered' && m.registered) return false;
+        if (query) {
+          const matchName = m.name.toLowerCase().includes(query);
+          const matchLoc = (m.location || '').toLowerCase().includes(query);
+          if (!matchName && !matchLoc) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center font-mono text-xs text-slate-400">Không có thành viên nào phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => `
+        <tr class="hover:bg-blueprint/50 transition-colors">
+          <td class="py-3 px-4 font-mono text-xs text-slate-400">${String(m.id).padStart(2, '0')}</td>
+          <td class="py-3 px-4 font-semibold text-white">
+            <div>${m.name}</div>
+            <div class="sm:hidden font-mono text-[11px] text-slate-400 mt-0.5">${m.location || '—'}</div>
+          </td>
+          <td class="py-3 px-4 hidden sm:table-cell text-slate-300 text-xs">${m.location || '—'}</td>
+          <td class="py-3 px-4 hidden md:table-cell font-mono text-xs text-slate-400">${m.phone || '—'}</td>
+          <td class="py-3 px-4">
+            ${m.registered 
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cadCyan/15 border border-cadCyan/50 text-cadCyan font-mono text-[11px] font-bold">✓ ĐÃ DUYỆT</span>`
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-400 font-mono text-[11px]">CHƯA NỘP</span>`
+            }
+          </td>
+          <td class="py-3 px-4 text-right">
+            ${m.registered
+              ? `<button type="button" onclick="highlightAndOpenMember(${m.id})" class="px-3 py-1.5 rounded-lg bg-blueprint border border-cadCyan/50 hover:bg-cadCyan/15 text-cadCyan font-mono text-[11px] font-bold transition-all">Xem trên ảnh</button>`
+              : `<button type="button" onclick="copyZaloSummon('${m.name}')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/50 hover:bg-amber-500/25 text-amber-300 font-mono text-[11px] font-bold transition-all">Triệu hồi Zalo</button>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function initRosterControls() {
+      const filterBtns = document.querySelectorAll('.roster-filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentRosterFilter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.className = 'roster-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-blueprintLight text-slate-300 border border-blueprintLine hover:border-cadCyan transition-all';
+          });
+          btn.className = 'roster-filter-btn px-3 py-1.5 rounded-lg font-mono text-xs font-bold bg-cadCyan text-blueprint transition-all';
+          renderRosterTable();
+        });
+      });
+
+      document.getElementById('rosterSearchInput').addEventListener('input', renderRosterTable);
+    }
+
+    // ==================== KHỞI CHẠY ỨNG DỤNG ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadMembers();
+      initHeroEffects();
+      renderInteractivePhoto();
+      initPhotoCrosshair();
+      initViewModeToggle();
+      initPhotoSearch();
+      initCompareSliders();
+      initRegistrationForm();
+      initRosterControls();
+      renderRosterTable();
+      initSheetConfigModal();
+
+      // Tự động tải dữ liệu online từ Google Sheets nếu đã cấu hình
+      syncFromGoogleSheet(false);
+      // Tự động làm mới mỗi 45 giây để thấy bạn mới đăng ký theo thời gian thực
+      setInterval(() => {
+        if (getActiveSheetUrl()) syncFromGoogleSheet(false);
+      }, 45000);
+    });
+  </script>
+</body>
+</html>
